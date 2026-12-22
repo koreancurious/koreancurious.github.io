@@ -95,8 +95,9 @@
 
     .nav-links {
       display: flex;
-      gap: 14px;
-      font-size: 14px;
+      gap: 12px;
+      font-size: 13px;
+      white-space: nowrap;
     }
 
     .nav-links a {
@@ -377,6 +378,210 @@
       border: 0;
     }
 
+    /* --- CV / Profile --- */
+    .cv-frame {
+      border: 1px dashed var(--rule-color);
+      background: rgba(255, 246, 238, 0.45);
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .cv-empty-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .cv-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cv-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .cv-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cv-item-year {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .cv-item-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cv-item-detail {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      white-space: pre-line;
+    }
+
+    /* --- Sample Class --- */
+    .video-list {
+      display: grid;
+      gap: 24px;
+    }
+
+    .video-card-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--ink-black);
+      background: rgba(255, 246, 238, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .video-frame iframe,
+    .video-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      padding-left: 4px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-muted);
+      color: var(--ink-muted);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .video-empty-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* --- Photos --- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 120px));
+      gap: 10px;
+    }
+
+    .photo-tile {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 1px solid var(--rule-color);
+      background: rgba(255, 246, 238, 0.45);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px dashed var(--rule-color);
+      background: rgba(255, 246, 238, 0.22);
+    }
+
+    .photo-empty-caption {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(12, 7, 3, 0.88);
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+    }
+
+    .photo-lightbox-inner {
+      max-width: min(92vw, 960px);
+      max-height: 90vh;
+      text-align: center;
+    }
+
+    .photo-lightbox-inner img {
+      display: block;
+      max-width: 100%;
+      max-height: 78vh;
+      margin: 0 auto;
+      border: 1px solid rgba(255, 249, 243, 0.35);
+    }
+
+    .photo-lightbox-caption {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: #FFF9F3;
+    }
+
+    .photo-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 249, 243, 0.6);
+      background: transparent;
+      color: #FFF9F3;
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     .site-footer {
       padding-top: 22px;
       display: flex;
@@ -502,6 +707,17 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(84px, 96px));
+        gap: 8px;
+      }
+      .cv-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
     /* --- Night mode --- */
     html[data-theme="light"] { color-scheme: light; }
     html[data-theme="dark"] { color-scheme: dark; }
@@ -518,8 +734,15 @@
     }
 
     html[data-theme="dark"] .poster-frame,
-    html[data-theme="dark"] .form-embed-frame {
+    html[data-theme="dark"] .form-embed-frame,
+    html[data-theme="dark"] .cv-frame,
+    html[data-theme="dark"] .video-frame,
+    html[data-theme="dark"] .photo-tile {
       background: rgba(255, 249, 243, 0.06);
+    }
+
+    html[data-theme="dark"] .photo-placeholder {
+      background: rgba(255, 249, 243, 0.03);
     }
 
     html[data-theme="dark"] #adminPanel,
@@ -613,9 +836,11 @@
       </div>
       <div class="header-right">
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#tutoringSection" id="navTutoring">소개 &amp; 과외</a>
-          <a href="#brochureSection" id="navBrochure">브로슈어</a>
+          <a href="#cvSection" id="navCv">이력</a>
+          <a href="#tutoringSection" id="navTutoring">과외</a>
+          <a href="#videoSection" id="navVideo">시강</a>
           <a href="#essaySection" id="navEssay">에세이</a>
+          <a href="#photoSection" id="navPhoto">사진</a>
           <a href="#contactSection" id="navContact">문의</a>
         </nav>
         <button type="button" class="secondary-btn" id="toggleAdminBtn">Admin</button>
@@ -647,6 +872,12 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
+      <section class="content-section" id="cvSection">
+        <p class="section-kicker">CV / PROFILE</p>
+        <h2 class="section-heading" id="cvHeading">이력 및 소개</h2>
+        <div id="cvBody"></div>
+      </section>
+
       <section class="mid-grid" id="tutoringSection">
         <div>
           <p class="section-kicker">TUTORING PROGRAM</p>
@@ -663,10 +894,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
+      <section class="content-section" id="videoSection">
+        <p class="section-kicker">SAMPLE CLASS</p>
+        <h2 class="section-heading" id="videoHeading">시강 동영상</h2>
+        <div class="video-list" id="videoList"></div>
+      </section>
+
       <section class="content-section" id="essaySection">
         <p class="section-kicker">ESSAYS &amp; NOTES</p>
         <h2 class="section-heading" id="essayHeading">에세이 및 기록</h2>
         <div class="essay-list" id="essayList"></div>
+      </section>
+
+      <section class="content-section" id="photoSection">
+        <p class="section-kicker">PHOTOS</p>
+        <h2 class="section-heading" id="photoHeading">사진 기록</h2>
+        <div class="photo-grid" id="photoGrid"></div>
+        <p class="photo-empty-caption" id="photoEmptyCaption"></p>
       </section>
 
       <section class="content-section" id="contactSection">
@@ -691,6 +935,14 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
     </footer>
   </div>
 
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close">×</button>
+    <div class="photo-lightbox-inner">
+      <img id="photoLightboxImg" alt="" />
+      <p class="photo-lightbox-caption" id="photoLightboxCaption"></p>
+    </div>
+  </div>
+
   <script id="siteConfigData" type="application/json">
     {
       "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe433JjqxLsH7xV-aWVX0wzbI-fZKngA6Lw9DokhvhPoJgTrg/viewform?usp=header",
@@ -702,16 +954,24 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       },
       "contentByLang": {
         "ko": {
-          "navTutoring": "소개 & 과외",
-          "navBrochure": "브로슈어",
+          "navCv": "이력",
+          "navTutoring": "과외",
+          "navVideo": "시강",
           "navEssay": "에세이",
+          "navPhoto": "사진",
           "navContact": "문의",
           "headerContact": "문의하기",
           "heroContact": "1:1 과외 및 특강 문의하기 ↗",
           "heroSecondary": "1:1 맞춤형 과외 및 코칭 안내",
+          "cvHeading": "이력 및 소개",
           "tutoringHeading": "1:1 맞춤형 과외 및 코칭 안내",
+          "videoHeading": "시강 동영상",
           "essayHeading": "에세이 및 기록",
+          "photoHeading": "사진 기록",
           "contactHeading": "문의 양식",
+          "cvEmpty": "준비 중 — 학력·경력·출판·강연 기록이 이곳에 정리됩니다.",
+          "videoEmpty": "시강 동영상은 준비 중입니다.",
+          "photoEmpty": "사진 기록은 준비 중입니다.",
           "heading": "Program Brochure (KO)",
           "headline": "삶이 깃든 문화를 위한 생각 훈련",
           "body": "안녕하세요, HoonQ입니다. 학생과 성인을 대상으로 1:1 맞춤형 과외를 진행하며, 저의 배움과 일상의 단상을 칼럼과 사진으로 기록합니다. 획일화된 암기가 아닌, 자신만의 색깔을 찾아 경험하고 또 이를 위한 발판을 준비합니다.\n\nAI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문화권에서 자란 경험입니다. AI는 밝은 목소리를 흉내내고 경험이 있는 것처럼 꾸밀 뿐, <실제성>이 결여되어 있습니다. 저는 문화를 가지고 인간의 실제성을 탐구하고 재현합니다.",
@@ -736,19 +996,30 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "좋은 질문이 답보다 먼저 온다",
               "body": "좋은 질문이란 무엇인가. 우리는 어릴 때부터 질문을 받으며 자란다. 시험에는 늘 정해진 답이 있고 그 답을 얼마나 빨리 꺼내는지로 실력을 잰다. 그래서 질문은 답을 얻기 위한 도구처럼 굳어 버린다. \n\n하지만 쓸모 있는 질문은 답보다 먼저 온다. 어떤 일이 일어났을 때 왜 그런지 스스로 묻고, 다른 설명은 없을지 의심해 보는 힘이야말로 배움을 계속 굴러가게 한다. 답을 외우면 시험이 끝난 뒤엔 남는 것이 없지만, 질문하는 버릇은 새로운 문제를 만날 때마다 다시 쓸 수 있다.\n\n질문은 또 내가 무엇을 모르는지 정확히 알려 준다. 모른다는 걸 아는 데서 배움이 시작된다. 그래서 나는 학생들에게 답을 서두르기보다, 좋은 질문을 하나 더 만들어 보라고 말한다."
             }
-          ]
+          ],
+          "cv": [],
+          "videos": [],
+          "photos": []
         },
         "en": {
-          "navTutoring": "About & Tutoring",
-          "navBrochure": "Brochure",
+          "navCv": "CV",
+          "navTutoring": "Tutoring",
+          "navVideo": "Demo",
           "navEssay": "Essays",
+          "navPhoto": "Photos",
           "navContact": "Contact",
           "headerContact": "Inquire",
           "heroContact": "Inquire About 1:1 Tutoring & Lectures ↗",
           "heroSecondary": "1:1 Customized Tutoring & Coaching",
+          "cvHeading": "CV & Profile",
           "tutoringHeading": "1:1 Customized Tutoring & Coaching",
+          "videoHeading": "Sample Class",
           "essayHeading": "Essays & Notes",
+          "photoHeading": "Photos",
           "contactHeading": "Inquiry Form",
+          "cvEmpty": "Coming soon — education, career, publications, and lectures will be organized here.",
+          "videoEmpty": "Sample class videos are coming soon.",
+          "photoEmpty": "Photos are coming soon.",
           "heading": "Program Brochure (EN)",
           "headline": "Cultivating Thought for a Living Culture",
           "body": "Hi, I’m HoonQ. I offer 1:1 tailored tutoring and document daily reflections through columns and photography. Shaped by three cultures, I champion human authenticity and vitality that AI can never replicate, helping learners move beyond rote memorization to discover their own unique colors.",
@@ -773,19 +1044,30 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "A Good Question Comes Before the Answer",
               "body": "What makes a good question? From childhood we are raised on them. An exam always has a fixed answer, and skill is measured by how fast we can pull it out. That makes a question look like a tool for getting an answer. \n\nBut a useful question comes before the answer. When something happens, the habit of asking yourself why, and whether some other explanation might exist, is what keeps learning moving. A memorized answer leaves nothing behind once the exam is over; a questioning habit can be used again every time a new problem appears.\n\nA question also shows you exactly what you do not know. Learning begins where you see that you do not know something. So when I work with students I tell them not to rush toward the answer, but to make one more good question."
             }
-          ]
+          ],
+          "cv": [],
+          "videos": [],
+          "photos": []
         },
         "es": {
-          "navTutoring": "Perfil y Clases",
-          "navBrochure": "Folleto",
+          "navCv": "CV",
+          "navTutoring": "Tutorías",
+          "navVideo": "Clase",
           "navEssay": "Ensayos",
+          "navPhoto": "Fotos",
           "navContact": "Contacto",
           "headerContact": "Contacto",
           "heroContact": "Consultar Tutorías 1:1 y Conferencias ↗",
           "heroSecondary": "Tutoría Personalizada 1:1 y Coaching",
+          "cvHeading": "CV y Perfil",
           "tutoringHeading": "Tutoría Personalizada 1:1 y Coaching",
+          "videoHeading": "Clase de muestra",
           "essayHeading": "Ensayos y Notas",
+          "photoHeading": "Fotos",
           "contactHeading": "Formulario de Contacto",
+          "cvEmpty": "Próximamente — aquí se organizarán formación, trayectoria, publicaciones y conferencias.",
+          "videoEmpty": "Los videos de clase de muestra están próximos.",
+          "photoEmpty": "Las fotos están próximas.",
           "heading": "Program Brochure (ES)",
           "headline": "Cultivo del pensamiento para una cultura viva",
           "body": "Hola, soy HoonQ. Ofrezco tutorías personalizadas 1 a 1 y comparto reflexiones diarias en columnas y fotografías. Moldeado por tres culturas, defiendo la vitalidad y la autenticidad humana que la IA nunca podrá replicar, ayudando a cada persona a ir más allá de la mera memorización y descubrir sus propios colores.",
@@ -810,19 +1092,30 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "Una buena pregunta llega antes que la respuesta",
               "body": "¿Qué hace que una pregunta sea buena? Desde niños nos cría sobre ellas. Un examen siempre tiene una respuesta fija, y la habilidad se mide por la rapidez con que la sacamos. Así uno acaba viendo la pregunta como una herramienta para obtener la respuesta.\n\nPero la pregunta útil viene antes de la respuesta. Cuando algo ocurre, la costumbre de preguntarse por qué y de dudar si habrá otra explicación es lo que mantiene moviéndose el aprendizaje. Una respuesta memorizada no deja nada cuando el examen terminó; el hábito de preguntar se puede volver a usar cada vez que aparece un problema nuevo.\n\nLa pregunta, además, te muestra exactamente qué es lo que no sabes. Donde uno ve que no sabe, ahí empieza a aprender. Por eso a mis estudiantes les digo que no se apuren hacia la respuesta, sino que hagan una pregunta buena más."
             }
-          ]
+          ],
+          "cv": [],
+          "videos": [],
+          "photos": []
         },
         "pt": {
-          "navTutoring": "Sobre e Aulas",
-          "navBrochure": "Brochura",
+          "navCv": "CV",
+          "navTutoring": "Aulas",
+          "navVideo": "Aula",
           "navEssay": "Ensaios",
+          "navPhoto": "Fotos",
           "navContact": "Contato",
           "headerContact": "Contato",
           "heroContact": "Consultar Aulas 1:1 e Palestras ↗",
           "heroSecondary": "Tutoria Personalizada 1:1 e Coaching",
+          "cvHeading": "CV e Perfil",
           "tutoringHeading": "Tutoria Personalizada 1:1 e Coaching",
+          "videoHeading": "Aula demonstrativa",
           "essayHeading": "Ensaios e Notas",
+          "photoHeading": "Fotos",
           "contactHeading": "Formulário de Contato",
+          "cvEmpty": "Em breve — formação, trajetória, publicações e palestras serão organizadas aqui.",
+          "videoEmpty": "Os vídeos de aula demonstrativa estão em breve.",
+          "photoEmpty": "As fotos estão em breve.",
           "heading": "Program Brochure (PT)",
           "headline": "Cultivo do pensamento para uma cultura viva",
           "body": "Olá, eu sou HoonQ. Ofereço mentorias personalizadas (1 a 1) e compartilho reflexões diárias em colunas e fotografias. Moldado por três culturas, defendo a vitalidade e a autenticidade humana que a IA nunca poderá replicar, ajudando cada pessoa a ir além da pura decoreba e descobrir suas próprias cores.",
@@ -847,7 +1140,10 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "Uma boa pergunta vem antes da resposta",
               "body": "O que torna uma pergunta boa? Desde crianças somos criados sobre elas. Um exame sempre tem uma resposta fixa, e a habilidade se mede pela rapidez com que a tiramos. Assim a pergunta acaba parecendo uma ferramenta para obter a resposta.\n\nMas a pergunta útil vem antes da resposta. Quando algo acontece, o hábito de perguntar-se por quê e de duvidar se haveria outra explicação é o que mantém a aprendizagem andando. Uma resposta decorada não deixa nada quando a prova acaba; o hábito de perguntar pode ser usado de novo cada vez que surge um problema novo.\n\nA pergunta ainda mostra exatamente o que você não sabe. Onde a gente percebe que não sabe, aí começa a aprender. Por isso digo aos meus alunos que não corram para a resposta, mas que façam mais uma boa pergunta."
             }
-          ]
+          ],
+          "cv": [],
+          "videos": [],
+          "photos": []
         }
       }
     }
@@ -924,6 +1220,93 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
             '</div>' +
           '</details>'
         ).join('');
+      }
+
+      function renderCv(entries, emptyText) {
+        const box = document.getElementById('cvBody');
+        if (!box) return;
+        const list = Array.isArray(entries) ? entries : [];
+        if (!list.length) {
+          box.innerHTML = '<div class="cv-frame"><p class="cv-empty-text">' + escapeHtml(emptyText) + '</p></div>';
+          return;
+        }
+        box.innerHTML = '<div class="cv-list">' + list.map((item) =>
+          '<article class="cv-item">' +
+            '<div class="cv-item-year">' + escapeHtml(item.year || '') + '</div>' +
+            '<div>' +
+              '<h3 class="cv-item-title">' + escapeHtml(item.title || '') + '</h3>' +
+              (item.detail ? '<p class="cv-item-detail">' + escapeHtml(item.detail) + '</p>' : '') +
+            '</div>' +
+          '</article>'
+        ).join('') + '</div>';
+      }
+
+      function toVideoEmbed(url) {
+        const u = String(url || '').trim();
+        if (!u) return '';
+        const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+        if (yt) return 'https://www.youtube.com/embed/' + yt[1];
+        return u;
+      }
+
+      function renderVideos(videos, emptyText) {
+        const box = document.getElementById('videoList');
+        if (!box) return;
+        const list = Array.isArray(videos) ? videos : [];
+        if (!list.length) {
+          box.innerHTML = '<div class="video-frame">' +
+            '<div class="video-play" aria-hidden="true">▶</div>' +
+            '<p class="video-empty-text">' + escapeHtml(emptyText) + '</p>' +
+          '</div>';
+          return;
+        }
+        box.innerHTML = list.map((item) => {
+          const src = toVideoEmbed(item.url || item.src || '');
+          const isFile = /\.(mp4|webm|mov)(\?|#|$)/i.test(src);
+          let media = '';
+          if (src) {
+            if (isFile) {
+              media = '<video controls playsinline src="' + escapeHtml(src) + '"></video>';
+            } else {
+              media = '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(item.title || 'Sample Class') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+            }
+          }
+          return '<article class="video-card">' +
+            (item.title ? '<h3 class="video-card-title">' + escapeHtml(item.title) + '</h3>' : '') +
+            '<div class="video-frame">' + media + '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function getPhotoData(photo) {
+        if (typeof photo === 'string') return { src: photo, alt: '', caption: '' };
+        if (!photo || typeof photo !== 'object') return { src: '', alt: '', caption: '' };
+        return {
+          src: photo.src || '',
+          alt: photo.alt || photo.caption || '',
+          caption: photo.caption || photo.alt || ''
+        };
+      }
+
+      function renderPhotos(photos, emptyText) {
+        const grid = document.getElementById('photoGrid');
+        const caption = document.getElementById('photoEmptyCaption');
+        if (!grid) return;
+        const list = Array.isArray(photos) ? photos : [];
+        if (!list.length) {
+          let tiles = '';
+          for (let i = 0; i < 6; i++) tiles += '<div class="photo-placeholder" aria-hidden="true"></div>';
+          grid.innerHTML = tiles;
+          if (caption) caption.textContent = emptyText || '';
+          return;
+        }
+        if (caption) caption.textContent = '';
+        grid.innerHTML = list.map((photo, idx) => {
+          const p = getPhotoData(photo);
+          return '<button type="button" class="photo-tile" data-photo-idx="' + idx + '" aria-label="' + escapeHtml(p.alt || 'Photo') + '">' +
+            '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt) + '" loading="lazy" />' +
+          '</button>';
+        }).join('');
       }
 
       function renderAdminPrograms(programs) {
@@ -1004,23 +1387,31 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         const cur = config.contentByLang[currentLang];
 
         document.documentElement.lang = currentLang;
+        setText('navCv', cur.navCv);
         setText('navTutoring', cur.navTutoring);
-        setText('navBrochure', cur.navBrochure);
+        setText('navVideo', cur.navVideo);
         setText('navEssay', cur.navEssay);
+        setText('navPhoto', cur.navPhoto);
         setText('navContact', cur.navContact);
         setText('headerContactBtn', cur.headerContact);
         setText('heroContactBtn', cur.heroContact);
         setText('heroSecondaryBtn', cur.heroSecondary);
+        setText('cvHeading', cur.cvHeading);
         setText('tutoringHeading', cur.tutoringHeading);
+        setText('videoHeading', cur.videoHeading);
         setText('essayHeading', cur.essayHeading);
+        setText('photoHeading', cur.photoHeading);
         setText('contactHeading', cur.contactHeading);
         setText('heroHeadline', cur.headline);
         setText('heroBody', cur.body);
         setText('featuredQuote', cur.quote);
         setText('posterHeading', cur.heading);
 
+        renderCv(cur.cv, cur.cvEmpty);
         renderPrograms(cur.programs);
+        renderVideos(cur.videos, cur.videoEmpty);
         renderEssays(cur.essays);
+        renderPhotos(cur.photos, cur.photoEmpty);
 
         ['headerContactBtn', 'heroContactBtn'].forEach((id) => {
           const link = document.getElementById(id);
@@ -1199,6 +1590,45 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           var next = current === 'dark' ? 'light' : 'dark';
           paint(next);
           try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      })();
+
+      (function initPhotoLightbox() {
+        const lightbox = document.getElementById('photoLightbox');
+        const lightboxImg = document.getElementById('photoLightboxImg');
+        const lightboxCaption = document.getElementById('photoLightboxCaption');
+        const grid = document.getElementById('photoGrid');
+        if (!lightbox || !grid) return;
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          if (lightboxImg) {
+            lightboxImg.removeAttribute('src');
+            lightboxImg.alt = '';
+          }
+          if (lightboxCaption) lightboxCaption.textContent = '';
+        }
+        grid.addEventListener('click', function (e) {
+          const tile = e.target.closest('[data-photo-idx]');
+          if (!tile) return;
+          const cur = config.contentByLang[currentLang] || config.contentByLang.ko;
+          const list = Array.isArray(cur.photos) ? cur.photos : [];
+          const photo = list[Number(tile.getAttribute('data-photo-idx'))];
+          if (!photo) return;
+          const p = getPhotoData(photo);
+          if (lightboxImg) {
+            lightboxImg.src = p.src;
+            lightboxImg.alt = p.alt;
+          }
+          if (lightboxCaption) lightboxCaption.textContent = p.caption;
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox || e.target.closest('#photoLightboxClose')) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
         });
       })();
 
