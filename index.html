@@ -866,6 +866,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         renderAdminEssays(cur.essays);
       }
 
+      function fitHeadline() {
+        const el = document.getElementById('heroHeadline');
+        if (!el) return;
+        el.style.whiteSpace = '';
+        el.style.fontSize = '';
+        const lang = document.documentElement.lang;
+        if (lang !== 'es' && lang !== 'pt') return;
+        el.style.whiteSpace = 'nowrap';
+        const available = el.clientWidth;
+        if (!available) return;
+        let size = parseFloat(window.getComputedStyle(el).fontSize) || 28;
+        for (let i = 0; i < 4 && el.scrollWidth > available; i++) {
+          size = Math.max(14, Math.floor(size * available / el.scrollWidth * 0.98));
+          el.style.fontSize = size + 'px';
+        }
+      }
+
       function switchLanguage(lang) {
         const target = config.contentByLang[lang] ? lang : 'ko';
         currentLang = target;
@@ -914,6 +931,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         });
 
         syncAdminInputs();
+        fitHeadline();
       }
 
       function saveFromAdminInputs() {
@@ -1040,6 +1058,15 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           setText('adminStatus', '다운로드 오류: ' + err.message);
         }
       });
+
+      let fitTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(fitHeadline, 120);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeadline);
+      }
 
       switchLanguage('ko');
     })();
