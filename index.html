@@ -349,6 +349,17 @@
       border: 1px solid var(--rule-color);
     }
 
+    .form-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 18px;
+      border: 1px solid var(--ink-black);
+    }
+
+    html[data-theme="dark"] .form-banner-light { display: none; }
+    html:not([data-theme="dark"]) .form-banner-dark { display: none; }
+
     .form-embed-frame {
       border: 1px solid var(--ink-black);
       background: rgba(255, 246, 238, 0.55);
@@ -657,6 +668,8 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       <section class="content-section" id="contactSection">
         <p class="section-kicker">INQUIRY FORM</p>
         <h2 class="section-heading" id="contactHeading">문의 양식</h2>
+        <img class="form-banner form-banner-light" src="./inquiry-header-light.jpg" alt="HoonQ 문의 양식" />
+        <img class="form-banner form-banner-dark" src="./inquiry-header-dark.jpg" alt="HoonQ 문의 양식" />
         <div class="form-embed-frame">
           <iframe
             id="googleFormIframe"
