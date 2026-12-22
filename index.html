@@ -269,6 +269,39 @@
       font-weight: 700;
     }
 
+    .essay-summary {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      padding: 2px 0;
+    }
+
+    .essay-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .essay-summary .essay-item-title {
+      margin: 0;
+    }
+
+    .essay-summary::after {
+      content: '+';
+      margin-left: auto;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink-muted);
+    }
+
+    .essay-item[open] .essay-summary::after {
+      content: '\2013';
+    }
+
+    .essay-detail {
+      padding-top: 8px;
+    }
+
     .essay-item-meta {
       font-size: 12px;
       color: var(--ink-muted);
@@ -803,11 +836,13 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         if (!container) return;
         const list = Array.isArray(essays) ? essays : [];
         container.innerHTML = list.map((essay) =>
-          '<article class="essay-item">' +
-            '<h3 class="essay-item-title">' + escapeHtml(essay.title) + '</h3>' +
-            '<p class="essay-item-meta">' + escapeHtml(essay.date) + '</p>' +
-            '<p class="essay-item-body">' + escapeHtml(essay.body) + '</p>' +
-          '</article>'
+          '<details class="essay-item">' +
+            '<summary class="essay-summary"><h3 class="essay-item-title">' + escapeHtml(essay.title) + '</h3></summary>' +
+            '<div class="essay-detail">' +
+              '<p class="essay-item-meta">' + escapeHtml(essay.date) + '</p>' +
+              '<p class="essay-item-body">' + escapeHtml(essay.body) + '</p>' +
+            '</div>' +
+          '</details>'
         ).join('');
       }
 
