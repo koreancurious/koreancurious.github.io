@@ -617,7 +617,13 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "desc": "직장인·일반 대상 | 시사·철학 텍스트 강독, 단상 칼럼 집필"
             }
           ],
-          "essays": []
+          "essays": [
+            {
+              "date": "2026-12-22",
+              "title": "좋은 질문이 답보다 먼저 온다",
+              "body": "좋은 질문이란 무엇인가. 우리는 어릴 때부터 질문을 받으며 자란다. 시험에는 늘 정해진 답이 있고 그 답을 얼마나 빨리 꺼내는지로 실력을 잰다. 그래서 질문은 답을 얻기 위한 도구처럼 굳어 버린다. \n\n하지만 쓸모 있는 질문은 답보다 먼저 온다. 어떤 일이 일어났을 때 왜 그런지 스스로 묻고, 다른 설명은 없을지 의심해 보는 힘이야말로 배움을 계속 굴러가게 한다. 답을 외우면 시험이 끝난 뒤엔 남는 것이 없지만, 질문하는 버릇은 새로운 문제를 만날 때마다 다시 쓸 수 있다.\n\n질문은 또 내가 무엇을 모르는지 정확히 알려 준다. 모른다는 걸 아는 데서 배움이 시작된다. 그래서 나는 학생들에게 답을 서두르기보다, 좋은 질문을 하나 더 만들어 보라고 말한다."
+            }
+          ]
         },
         "en": {
           "navTutoring": "About & Tutoring",
@@ -648,7 +654,13 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "desc": "Professionals & general public | Current affairs & philosophy texts, column writing"
             }
           ],
-          "essays": []
+          "essays": [
+            {
+              "date": "2026-12-22",
+              "title": "A Good Question Comes Before the Answer",
+              "body": "What makes a good question? From childhood we are raised on them. An exam always has a fixed answer, and skill is measured by how fast we can pull it out. That makes a question look like a tool for getting an answer. \n\nBut a useful question comes before the answer. When something happens, the habit of asking yourself why, and whether some other explanation might exist, is what keeps learning moving. A memorized answer leaves nothing behind once the exam is over; a questioning habit can be used again every time a new problem appears.\n\nA question also shows you exactly what you do not know. Learning begins where you see that you do not know something. So when I work with students I tell them not to rush toward the answer, but to make one more good question."
+            }
+          ]
         },
         "es": {
           "navTutoring": "Perfil y Clases",
@@ -679,7 +691,13 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "desc": "Profesionales y público general | Textos de actualidad y filosofía, redacción de columnas"
             }
           ],
-          "essays": []
+          "essays": [
+            {
+              "date": "2026-12-22",
+              "title": "Una buena pregunta llega antes que la respuesta",
+              "body": "¿Qué hace que una pregunta sea buena? Desde niños nos cría sobre ellas. Un examen siempre tiene una respuesta fija, y la habilidad se mide por la rapidez con que la sacamos. Así uno acaba viendo la pregunta como una herramienta para obtener la respuesta.\n\nPero la pregunta útil viene antes de la respuesta. Cuando algo ocurre, la costumbre de preguntarse por qué y de dudar si habrá otra explicación es lo que mantiene moviéndose el aprendizaje. Una respuesta memorizada no deja nada cuando el examen terminó; el hábito de preguntar se puede volver a usar cada vez que aparece un problema nuevo.\n\nLa pregunta, además, te muestra exactamente qué es lo que no sabes. Donde uno ve que no sabe, ahí empieza a aprender. Por eso a mis estudiantes les digo que no se apuren hacia la respuesta, sino que hagan una pregunta buena más."
+            }
+          ]
         },
         "pt": {
           "navTutoring": "Sobre e Aulas",
@@ -710,7 +728,13 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "desc": "Profissionais e público geral | Textos de atualidades e filosofia, escrita de colunas"
             }
           ],
-          "essays": []
+          "essays": [
+            {
+              "date": "2026-12-22",
+              "title": "Uma boa pergunta vem antes da resposta",
+              "body": "O que torna uma pergunta boa? Desde crianças somos criados sobre elas. Um exame sempre tem uma resposta fixa, e a habilidade se mede pela rapidez com que a tiramos. Assim a pergunta acaba parecendo uma ferramenta para obter a resposta.\n\nMas a pergunta útil vem antes da resposta. Quando algo acontece, o hábito de perguntar-se por quê e de duvidar se haveria outra explicação é o que mantém a aprendizagem andando. Uma resposta decorada não deixa nada quando a prova acaba; o hábito de perguntar pode ser usado de novo cada vez que surge um problema novo.\n\nA pergunta ainda mostra exatamente o que você não sabe. Onde a gente percebe que não sabe, aí começa a aprender. Por isso digo aos meus alunos que não corram para a resposta, mas que façam mais uma boa pergunta."
+            }
+          ]
         }
       }
     }
@@ -785,10 +809,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
             '<p class="essay-item-body">' + escapeHtml(essay.body) + '</p>' +
           '</article>'
         ).join('');
-        const sec = document.getElementById('essaySection');
-        if (sec) sec.style.display = list.length ? '' : 'none';
-        const nav = document.getElementById('navEssay');
-        if (nav) nav.style.display = list.length ? '' : 'none';
       }
 
       function renderAdminPrograms(programs) {
