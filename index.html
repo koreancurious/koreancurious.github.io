@@ -360,6 +360,10 @@
     html[data-theme="dark"] .form-banner-light { display: none; }
     html:not([data-theme="dark"]) .form-banner-dark { display: none; }
 
+    html[data-theme="dark"] #googleFormIframe {
+      filter: invert(1) hue-rotate(180deg) brightness(0.94) sepia(0.18);
+    }
+
     .form-embed-frame {
       border: 1px solid var(--ink-black);
       background: rgba(255, 246, 238, 0.55);
