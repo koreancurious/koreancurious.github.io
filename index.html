@@ -1748,16 +1748,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         if (!el) return;
         el.style.whiteSpace = '';
         el.style.fontSize = '';
-        const lang = document.documentElement.lang;
-        if (lang !== 'es' && lang !== 'pt') return;
-        el.style.whiteSpace = 'nowrap';
-        const available = el.clientWidth;
-        if (!available) return;
-        let size = parseFloat(window.getComputedStyle(el).fontSize) || 28;
-        for (let i = 0; i < 4 && el.scrollWidth > available; i++) {
-          size = Math.max(14, Math.floor(size * available / el.scrollWidth * 0.98));
-          el.style.fontSize = size + 'px';
-        }
       }
 
       function switchLanguage(lang) {
