@@ -1023,7 +1023,8 @@
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="#cvSection" id="navCv">이력</a>
           <a href="#tutoringSection" id="navTutoring">과외</a>
-          <a href="#videoSection" id="navVideo">시강</a>
+          <!-- 시강 동영상: 일단 내림 — 다시 올릴 때는 이 링크와 #videoSection의 hidden 속성만 지우면 됨 -->
+          <a href="#videoSection" id="navVideo" hidden>시강</a>
           <a href="#essaySection" id="navEssay">에세이</a>
           <a href="#photoSection" id="navPhoto">사진</a>
           <a href="#contactSection" id="navContact">문의</a>
@@ -1086,7 +1087,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
-      <section class="content-section" id="videoSection">
+      <section class="content-section" id="videoSection" hidden>
         <p class="section-kicker">SAMPLE CLASS</p>
         <h2 class="section-heading" id="videoHeading">시강 동영상</h2>
         <div class="video-list" id="videoList"></div>
