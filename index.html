@@ -430,6 +430,43 @@
       white-space: pre-line;
     }
 
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .teach-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .teach-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .teach-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .teach-value {
+      display: block;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .teach-label {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
     /* --- Sample Class --- */
     .video-list {
       display: grid;
@@ -700,6 +737,7 @@
 
     @media (max-width: 860px) {
       .mid-grid,
+      .cv-grid,
       .admin-grid,
       .admin-card-row {
         grid-template-columns: 1fr;
@@ -1017,9 +1055,18 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       </section>
 
       <section class="content-section" id="cvSection">
-        <p class="section-kicker">CV / PROFILE</p>
-        <h2 class="section-heading" id="cvHeading">이력 및 소개</h2>
-        <div id="cvBody"></div>
+        <div class="cv-grid">
+          <div>
+            <p class="section-kicker">CV / PROFILE</p>
+            <h2 class="section-heading" id="cvHeading">이력 및 소개</h2>
+            <div id="cvBody"></div>
+          </div>
+          <div id="teachPanel">
+            <p class="section-kicker" id="teachKicker">TEACHING EXPERIENCE</p>
+            <h2 class="section-heading" id="teachHeading">외국어 교육 경험</h2>
+            <div class="teach-list" id="teachList"></div>
+          </div>
+        </div>
       </section>
 
       <section class="mid-grid" id="tutoringSection">
@@ -1167,6 +1214,15 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "detail": "멕시코 사카테카스 · 정치학 석사"
             }
           ],
+          "teachKicker": "TEACHING EXPERIENCE",
+          "teachHeading": "외국어 교육 경험",
+          "teach": [
+            {"value": "15년", "label": "2011년부터 외국어 과외"},
+            {"value": "10–50세", "label": "초등학생부터 성인까지"},
+            {"value": "1:1", "label": "한 사람 한 사람에게 맞춘 수업"},
+            {"value": "여러 명", "label": "영어·스페인어 유창성 수준에 도달"},
+            {"value": "사립대학", "label": "한국어 강의"}
+          ],
           "videos": [],
           "photos": []
         },
@@ -1232,6 +1288,15 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "Universidad Autónoma de Zacatecas",
               "detail": "Zacatecas, Mexico · M.A. in Political Science"
             }
+          ],
+          "teachKicker": "TEACHING EXPERIENCE",
+          "teachHeading": "Language Teaching Experience",
+          "teach": [
+            {"value": "15 yrs", "label": "Tutoring languages since 2011"},
+            {"value": "10–50", "label": "From elementary school to adults"},
+            {"value": "1:1", "label": "Every lesson tailored to the individual"},
+            {"value": "Several", "label": "students reached fluency in English and Spanish"},
+            {"value": "Private university", "label": "Korean language instructor"}
           ],
           "videos": [],
           "photos": []
@@ -1299,6 +1364,15 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "detail": "Zacatecas, México · Maestría en Ciencias Políticas"
             }
           ],
+          "teachKicker": "EXPERIENCIA DOCENTE",
+          "teachHeading": "Experiencia enseñando idiomas",
+          "teach": [
+            {"value": "15 años", "label": "Enseñando idiomas desde 2011"},
+            {"value": "10–50", "label": "De primaria a adultos"},
+            {"value": "1:1", "label": "Cada clase hecha a la medida"},
+            {"value": "Varios", "label": "alumnos alcanzaron fluidez en inglés y español"},
+            {"value": "Universidad privada", "label": "Clases de coreano"}
+          ],
           "videos": [],
           "photos": []
         },
@@ -1364,6 +1438,15 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "title": "Universidad Autónoma de Zacatecas",
               "detail": "Zacatecas, México · Mestrado em Ciências Políticas"
             }
+          ],
+          "teachKicker": "EXPERIÊNCIA DOCENTE",
+          "teachHeading": "Experiência no ensino de idiomas",
+          "teach": [
+            {"value": "15 anos", "label": "Ensinando idiomas desde 2011"},
+            {"value": "10–50", "label": "Do ensino fundamental a adultos"},
+            {"value": "1:1", "label": "Cada aula sob medida"},
+            {"value": "Vários", "label": "alunos alcançaram fluência em inglês e espanhol"},
+            {"value": "Universidade privada", "label": "Aulas de coreano"}
           ],
           "videos": [],
           "photos": []
@@ -1517,6 +1600,18 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
             '</div>' +
           '</article>'
         ).join('') + '</div>';
+      }
+
+      function renderTeach(items) {
+        const box = document.getElementById('teachList');
+        if (!box) return;
+        const list = Array.isArray(items) ? items : [];
+        box.innerHTML = list.map((item) =>
+          '<div class="teach-item">' +
+            '<span class="teach-value">' + escapeHtml(item.value || '') + '</span>' +
+            '<span class="teach-label">' + escapeHtml(item.label || '') + '</span>' +
+          '</div>'
+        ).join('');
       }
 
       function toVideoEmbed(url) {
@@ -1675,6 +1770,8 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         setText('heroContactBtn', cur.heroContact);
         setText('heroSecondaryBtn', cur.heroSecondary);
         setText('cvHeading', cur.cvHeading);
+        setText('teachKicker', cur.teachKicker);
+        setText('teachHeading', cur.teachHeading);
         setText('tutoringHeading', cur.tutoringHeading);
         setText('videoHeading', cur.videoHeading);
         setText('essayHeading', cur.essayHeading);
@@ -1685,6 +1782,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         setText('featuredQuote', cur.quote);
 
         renderCv(cur.cv, cur.cvEmpty);
+        renderTeach(cur.teach);
         renderPrograms(cur.programs);
         renderVideos(cur.videos, cur.videoEmpty);
         renderEssays(cur.essays);
