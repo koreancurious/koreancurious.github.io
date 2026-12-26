@@ -285,136 +285,117 @@
       white-space: pre-line;
     }
 
-    /* --- Essays: compact archive / folder cards --- */
+    /* --- Essays: compact archive folder icons --- */
     .essay-grid {
-      --essay-paper: #FEE3CF;
-      --essay-paper-deep: #F8CFB1;
+      --essay-folder-front: #FDE4D2;
+      --essay-folder-back: #F5C4A1;
+      --essay-folder-sheet: #FFF8F1;
+      --essay-folder-line: rgba(20, 18, 16, 0.3);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 250px));
-      gap: 32px 22px;
-      align-items: stretch;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 148px));
+      gap: 22px 24px;
+      align-items: start;
+      justify-content: start;
     }
 
     .essay-card {
-      position: relative;
-      display: flex;
-      padding-top: 24px;
+      min-width: 0;
     }
 
     .essay-card-link {
-      position: relative;
       display: flex;
-      flex: 1;
       flex-direction: column;
+      align-items: center;
+      gap: 9px;
       min-width: 0;
+      padding: 6px 4px 4px;
       color: var(--ink-black);
+      text-align: center;
       text-decoration: none;
-      border: 1px solid var(--ink-black);
-      background: var(--essay-paper);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: 0;
+      background: transparent;
+      transition: transform 0.22s ease;
     }
 
     .essay-card-link:focus-visible {
       outline: 2px solid var(--ink-black);
-      outline-offset: 3px;
+      outline-offset: 4px;
     }
 
-    .essay-card-tab {
-      position: absolute;
-      left: -1px;
-      bottom: 100%;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      margin-bottom: -1px;
-      padding: 3px 10px 2px;
-      border: 1px solid var(--ink-black);
-      border-bottom: none;
-      background: var(--essay-paper);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      line-height: 1.5;
-      white-space: nowrap;
-    }
-
-    .essay-card-cover {
-      position: relative;
+    .essay-folder-icon {
       display: block;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--essay-paper-deep);
-      border-bottom: 1px solid var(--ink-black);
+      width: 72px;
+      height: auto;
+      overflow: visible;
     }
 
-    .essay-card-cover img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
+    .essay-folder-icon .folder-back {
+      fill: var(--essay-folder-back);
+      stroke: var(--ink-black);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
     }
 
-    .essay-card-placeholder {
-      display: flex;
-      align-items: flex-end;
-      width: 100%;
-      height: 100%;
-      padding: 8px 12px;
-      overflow: hidden;
-      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, var(--rule-color) 17px, var(--rule-color) 18px);
-      background-position: 0 12px;
+    .essay-folder-icon .folder-sheet {
+      fill: var(--essay-folder-sheet);
+      stroke: var(--ink-black);
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+      transition: transform 0.22s ease;
     }
 
-    .essay-card-glyph {
-      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 64px;
-      line-height: 0.72;
-      color: var(--ink-muted);
-      opacity: 0.5;
-      user-select: none;
+    .essay-folder-icon .folder-sheet-lines {
+      fill: none;
+      stroke: var(--essay-folder-line);
+      stroke-width: 1.1;
+      stroke-linecap: round;
     }
 
-    .essay-card-info {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      gap: 6px;
-      padding: 12px 14px 11px;
+    .essay-folder-icon .folder-front {
+      fill: var(--essay-folder-front);
+      stroke: var(--ink-black);
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      transition: fill 0.22s ease;
     }
 
     .essay-card-title {
       margin: 0;
+      max-width: 100%;
       font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
-      font-size: 15.5px;
-      line-height: 1.38;
+      font-size: 13.5px;
+      line-height: 1.4;
       font-weight: 700;
       letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+      word-break: keep-all;
     }
 
-    .essay-card-cta {
+    .essay-card-date {
       display: block;
-      margin-top: auto;
-      padding-top: 9px;
-      border-top: 1px solid var(--rule-color);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.4;
       letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     @media (hover: hover) {
       .essay-card-link:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(20, 18, 16, 0.16);
       }
 
-      .essay-card-link:hover .essay-card-cover img {
-        transform: scale(1.035);
+      .essay-card-link:hover .essay-folder-icon .folder-sheet {
+        transform: translateY(-2.5px);
       }
 
-      .essay-card-link:hover .essay-card-cta {
+      .essay-card-link:hover .essay-folder-icon .folder-front {
+        fill: var(--essay-folder-back);
+      }
+
+      .essay-card-link:hover .essay-card-title {
         text-decoration: underline;
+        text-decoration-thickness: 1px;
         text-underline-offset: 4px;
       }
     }
@@ -506,26 +487,6 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 40px 28px 110px;
-    }
-
-    .essay-reader-figure {
-      max-width: 560px;
-      margin: 0 auto 34px;
-      padding: 10px;
-      border: 1px solid var(--ink-black);
-      background: rgba(255, 246, 238, 0.5);
-    }
-
-    .essay-reader-figure[hidden] {
-      display: none;
-    }
-
-    .essay-reader-figure img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border: 1px solid var(--rule-color);
     }
 
     .essay-reader-text {
@@ -996,22 +957,22 @@
         gap: 4px;
       }
       .essay-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 10px;
         max-width: 420px;
       }
-      .essay-card {
-        padding-top: 22px;
+      .essay-card-link {
+        gap: 8px;
+        padding: 4px 2px 2px;
       }
-      .essay-card-info {
-        padding: 10px 11px 9px;
+      .essay-folder-icon {
+        width: 64px;
       }
       .essay-card-title {
-        font-size: 14px;
+        font-size: 13px;
       }
-      .essay-card-cta {
-        padding-top: 7px;
-        font-size: 11px;
+      .essay-card-date {
+        font-size: 10.5px;
       }
       .essay-reader-bar {
         padding: 10px 14px;
@@ -1021,10 +982,6 @@
       }
       .essay-reader-article {
         padding: 24px 18px 80px;
-      }
-      .essay-reader-figure {
-        margin-bottom: 24px;
-        padding: 6px;
       }
       .essay-reader-body {
         font-size: 16px;
@@ -1075,18 +1032,10 @@
     }
 
     html[data-theme="dark"] .essay-grid {
-      --essay-paper: #35190A;
-      --essay-paper-deep: #2B1205;
-    }
-
-    html[data-theme="dark"] .essay-reader-figure {
-      background: rgba(255, 249, 243, 0.06);
-    }
-
-    @media (hover: hover) {
-      html[data-theme="dark"] .essay-card-link:hover {
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      }
+      --essay-folder-front: #43200C;
+      --essay-folder-back: #331607;
+      --essay-folder-sheet: rgba(255, 249, 243, 0.2);
+      --essay-folder-line: rgba(255, 249, 243, 0.45);
     }
 
     .theme-toggle {
@@ -1436,9 +1385,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       <button type="button" class="essay-reader-close" id="essayReaderClose" aria-label="닫기" title="닫기">×</button>
     </div>
     <article class="essay-reader-article">
-      <figure class="essay-reader-figure" id="essayReaderFigure" hidden>
-        <img id="essayReaderImg" alt="" />
-      </figure>
       <div class="essay-reader-text">
         <p class="essay-reader-date" id="essayReaderDate"></p>
         <h2 class="essay-reader-title" id="essayReaderTitle"></h2>
@@ -1505,8 +1451,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essays": [
             {
               "date": "2026-12-26",
-              "image": "assets/essay-la-ola-coreana.webp",
-              "imageAlt": "한국의 전통 기와 처마와 멕시코 식민지풍 아치·선인장이 마주 선 모습을 그린 리소그래프풍 일러스트",
               "title": "멕시코의 한류",
               "body": "멕시코에서 한류의 확산은 인터넷의 확산, 기업 투자, 국가의 지원 같은 외부적 요인으로 설명되곤 한다. 이는 한국계 미국인 작가 이민진(Min Jin Lee)의 발언 이후 한국에서 다시 불붙은 논쟁이기도 하다. 그녀는 이 현상의 내생적이고 자발적인 힘을 완전히 부정하지는 않지만, 한국의 탄탄한 경제적 기반과 국가의 뒷받침이 해외에서 더 큰 문화적 수용 가능성을 열어 주었다는 점을 강조한다.\n\n그 기원이나 동력이 무엇이든, 우리는 멕시코라는 수용자의 경험을 통해 한류가 어떻게 작동하는지 관찰할 수 있다. 멕시코에서 한류와 그 팬 공동체에 다가가는 일은 부분적으로, 호르헤 포르티야(Jorge Portilla)가 『렐라호의 현상학(Fenomenología del relajo)』에서 분석한 바에 대한 반응으로 읽을 수 있다. 렐라호(relajo)가 진지함과 규범적 무게를 희석시키면 소속감과 공유된 지평이 약해지고, 그 사이에서 진정해 보이는 결속과 의미를 찾으려는 공간이 열린다. 많은 젊은이에게 한국에서 건너온 음악, 드라마, 혹은 일상의 미학은 멕시코의 그러한 파편화와 대비되는 질서와 헌신, 상징적 준거를 제공한다.\n\n그러나 그 추구에는 한국계 독일인 철학자 한병철(Byung-Chul Han)이 『타자의 추방』에서 ‘진정성의 폭정’과 ‘동질성’을 통해 경고하는 긴장이 깃들어 있다. 자신의 진정한 ‘나’를 찾아 사람들은 시간의 물결이 퇴적시킨 멕시코 현실이라는 굴레에서 벗어나 해방을 선포하지만, 이 자유는 타자와의 관계에서 솟아나는 자유가 아니라 자기 안에서의 해방을 뜻할 뿐이다.\n\n멕시코에서 멀리서, 한국에서 온 문화를 경험하고 소비하는 데 머무르지 않고 그 안에 깊이 들어가는 일은, 한류가 전제하는 가치들을 자신의 가치로 동일시하는 것을 뜻한다. 그러나 이런 집단은 소속감을 주기는커녕 이상화된 스타일(그룹으로 활동하는 가수들을 “아이돌”이라 부른다)이나 표준화된 모델에 맞추도록 만든다. 렐라호의 ‘가치에 대한 경멸’에서 빠져나가려는 시도는, 타자가 추방된 또 다른 형태의 동질성으로 굳어질 수 있다.\n\n\n참고문헌\nHan, Byung-Chul. (2023). 타자의 추방 (Kim, T., 옮김). 문학과지성사(Moonji Publishing).\nPortilla, J. (1984). Fenomenología del relajo. Fondo de Cultura Económica."
             }
@@ -1587,8 +1531,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essays": [
             {
               "date": "2026-12-26",
-              "image": "assets/essay-la-ola-coreana.webp",
-              "imageAlt": "Risograph-style illustration of a Korean tiled roof facing a Mexican colonial arch with agaves, where a figure stands before a mirror",
               "title": "The Korean Wave in Mexico",
               "body": "The spread of the Korean Wave in Mexico is usually explained by external factors—the expansion of the internet, corporate investment, and state support—a debate that flared up again in Korea after the remarks of the Korean American writer Min Jin Lee. Although she does not entirely dismiss the endogenous, spontaneous force of the phenomenon, she underscores how a solid economic base and state backing in Korea made the culture more acceptable abroad.\n\nBeyond its origin or impetus, one can observe how the Korean Wave operates from the receiving experience in Mexico. In Mexico, the approach to the Korean Wave and its fan communities can be read, in part, as a reaction to what Jorge Portilla analyzes in Fenomenología del relajo: when relajo dissolves seriousness and normative weight, it weakens belonging and shared horizons, opening a space for seeking cohesion and meaning perceived as authentic. For many young people, the music, the dramas, or the everyday aesthetics that arrive from Korea offer an order, a devotion, and a symbolic point of reference that contrast with that fragmentation in Mexico.\n\nYet that search entails a tension that the Korean-German philosopher Byung-Chul Han warns of in The Expulsion of the Other through the ‘tyranny of authenticity’ and ‘homogeneity’. In search of one's true ‘I’, one proclaims freedom by shaking off the yoke of a Mexican reality sedimented by the waves of time, but this freedom does not mean the freedom that arises from a relationship with the other; it means freeing oneself within oneself.\n\nTo go beyond experiencing and consuming in Mexico a culture that comes from afar, from Korea—to immerse oneself in it—means identifying the values presupposed by the Korean Wave with one's own. Yet far from granting a sense of belonging, these groups lead people to conform to an idealized style (singers who perform in groups are called “idols”) or to a standardized model. The attempt to escape the ‘contempt for value’ of relajo may crystallize into another form of homogeneity from which the other has been expelled.\n\n\nReferences\nHan, Byung-Chul. (2023). 타자의 추방 [The Expulsion of the Other] (Kim, T., Trans.). Moonji Publishing.\nPortilla, J. (1984). Fenomenología del relajo. Fondo de Cultura Económica."
             }
@@ -1669,8 +1611,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essays": [
             {
               "date": "2026-12-26",
-              "image": "assets/essay-la-ola-coreana.webp",
-              "imageAlt": "Ilustración estilo risografía de un techo de tejas coreano frente a un arco colonial mexicano con agaves, con una figura ante un espejo",
               "title": "La ola coreana en México",
               "body": "La difusión de la ola coreana en México suele explicarse por factores externos, como la expansión de internet, la inversión empresarial y el apoyo estatal, un debate que volvió a encenderse en Corea tras las declaraciones de la escritora coreano-estadounidense Min Jin Lee. Aunque ella no descarta del todo la fuerza endógena y espontánea del fenómeno, subraya cómo una base económica sólida y el respaldo estatal en Corea facilitaron una mayor aceptabilidad cultural en el exterior. \n\nMás allá de su origen o impulso, se puede observar cómo opera la ola coreana desde la experiencia receptora en México. En México, el acercamiento a la ola coreana y a sus comunidades de seguidores puede leerse, en parte, como una reacción frente a lo que Jorge Portilla analiza en Fenomenología del relajo: cuando el relajo diluye la seriedad y el peso normativo, debilita la pertenencia y los horizontes compartidos, abriendo espacio para buscar cohesión y sentido percibidos como auténticos. Para muchos jóvenes, la música, los doramas o la estética cotidiana que llegan desde Corea ofrecen un orden, una entrega y un referente simbólico que contrastan con esa fragmentación en México. \n\nSin embargo, esa búsqueda entraña una tensión que el filósofo coreano-alemán Byung-Chul Han advierte en La expulsión de lo distinto mediante la ‘tiranía de lo auténtico’ y la ‘homogeneidad’. En busca de su verdadero ‘yo’, uno proclama la libertad liberándose del yugo de la realidad mexicana sedimentada por las olas del tiempo, pero esta libertad no significa la libertad que surge de la relación con el otro, sino el liberarse en sí mismo. \n\nIr más allá de experimentar y consumir en México una cultura que viene de lejos, desde Corea, para sumergirse en ella implica identificar los valores que presupone la ola coreana con los propios. Sin embargo, lejos de brindar un sentido de pertenencia, estos grupos llevan a ajustarse a un estilo idealizado (a los cantantes de grupos se les llama “ídolos”) o a un modelo estandarizado. El intento de escapar del ‘desprecio hacia el valor’ del relajo puede cristalizar en otra forma de homogeneidad de la que se ha expulsado lo distinto.\n\n\nReferencias\nHan, Byung-Chul. (2023). 타자의 추방 [La expulsión de lo distinto] \n   (Kim, T., Trad.). Moonji Publishing.\nPortilla, J. (1984). Fenomenología del relajo. Fondo de Cultura \n    Económica."
             }
@@ -1751,8 +1691,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essays": [
             {
               "date": "2026-12-26",
-              "image": "assets/essay-la-ola-coreana.webp",
-              "imageAlt": "Ilustração em estilo risografia de um telhado de telhas coreano diante de um arco colonial mexicano com agaves, com uma figura diante de um espelho",
               "title": "A onda coreana no México",
               "body": "A difusão da onda coreana no México costuma ser explicada por fatores externos, como a expansão da internet, o investimento empresarial e o apoio estatal — um debate que voltou a se acender na Coreia depois das declarações da escritora coreano-americana Min Jin Lee. Embora não descarte de todo a força endógena e espontânea do fenômeno, ela sublinha como uma base econômica sólida e o respaldo estatal na Coreia facilitaram uma maior aceitabilidade cultural no exterior.\n\nMais além de sua origem ou impulso, é possível observar como a onda coreana opera a partir da experiência de quem a recebe no México. No México, a aproximação à onda coreana e às suas comunidades de fãs pode ser lida, em parte, como uma reação diante do que Jorge Portilla analisa em Fenomenología del relajo: quando o relajo dilui a seriedade e o peso normativo, enfraquece o pertencimento e os horizontes compartilhados, abrindo espaço para buscar coesão e sentido percebidos como autênticos. Para muitos jovens, a música, os doramas ou a estética cotidiana que chegam da Coreia oferecem uma ordem, uma entrega e uma referência simbólica que contrastam com essa fragmentação no México.\n\nNo entanto, essa busca encerra uma tensão que o filósofo coreano-alemão Byung-Chul Han adverte em A expulsão do outro por meio da ‘tirania do autêntico’ e da ‘homogeneidade’. Em busca do seu verdadeiro ‘eu’, a pessoa proclama a liberdade ao se libertar do jugo da realidade mexicana sedimentada pelas ondas do tempo, mas essa liberdade não significa a liberdade que nasce da relação com o outro, e sim o libertar-se em si mesmo.\n\nIr além de experimentar e consumir no México uma cultura que vem de longe, da Coreia, para mergulhar nela implica identificar os valores pressupostos pela onda coreana com os próprios. No entanto, longe de oferecer um sentido de pertencimento, esses grupos levam a pessoa a se ajustar a um estilo idealizado (os cantores de grupos são chamados de “ídolos”) ou a um modelo padronizado. A tentativa de escapar do ‘desprezo pelo valor’ do relajo pode se cristalizar em outra forma de homogeneidade da qual o diferente foi expulso.\n\n\nReferências\nHan, Byung-Chul. (2023). 타자의 추방 [A expulsão do outro] (Kim, T., Trad.). Moonji Publishing.\nPortilla, J. (1984). Fenomenología del relajo. Fondo de Cultura Económica."
             }
@@ -1793,7 +1731,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
 
   <script>
     (function () {
-      const STORAGE_KEY = 'hoonq_site_config_v5';
+      const STORAGE_KEY = 'hoonq_site_config_v6';
       const defaultConfig = JSON.parse(document.getElementById('siteConfigData').textContent);
       let config = JSON.parse(JSON.stringify(defaultConfig));
       let currentLang = 'ko';
@@ -1923,28 +1861,29 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         };
       }
 
+      const ESSAY_FOLDER_ICON =
+        '<svg class="essay-folder-icon" viewBox="0 0 84 68" aria-hidden="true" focusable="false">' +
+          '<path class="folder-back" d="M5 16 Q5 11 10 11 H27 Q29.5 11 31 13 L35 17.5 H74 Q79 17.5 79 22.5 V56 Q79 61 74 61 H10 Q5 61 5 56 Z"/>' +
+          '<g class="folder-sheet">' +
+            '<path d="M37 18 Q37 15 40 15 H65 Q68 15 68 18 V44 H37 Z"/>' +
+            '<path class="folder-sheet-lines" d="M43 19.5 H62"/>' +
+          '</g>' +
+          '<path class="folder-front" d="M5 27 Q5 23 9 23 H75 Q79 23 79 27 V56 Q79 61 74 61 H10 Q5 61 5 56 Z"/>' +
+        '</svg>';
+
       function renderEssays(essays) {
         const container = document.getElementById('essayList');
         if (!container) return;
         const list = Array.isArray(essays) ? essays : [];
-        const ui = getEssayUi(currentLang);
-        container.innerHTML = list.map((essay, idx) => {
-          const image = String(essay.image || '').trim();
-          const alt = essay.imageAlt || essay.title || '';
-          const cover = image
-            ? '<div class="essay-card-cover"><img src="' + escapeHtml(image) + '" alt="' + escapeHtml(alt) + '" loading="lazy" /></div>'
-            : '<div class="essay-card-cover"><div class="essay-card-placeholder" aria-hidden="true"><span class="essay-card-glyph">“</span></div></div>';
-          return '<article class="essay-card">' +
+        container.innerHTML = list.map((essay, idx) =>
+          '<article class="essay-card">' +
             '<a class="essay-card-link" href="#essay-' + idx + '" data-essay-idx="' + idx + '">' +
-              '<span class="essay-card-tab">' + escapeHtml(essay.date || '') + '</span>' +
-              cover +
-              '<div class="essay-card-info">' +
-                '<h3 class="essay-card-title">' + escapeHtml(essay.title || '') + '</h3>' +
-                '<span class="essay-card-cta">' + escapeHtml(ui.cue) + '</span>' +
-              '</div>' +
+              ESSAY_FOLDER_ICON +
+              '<h3 class="essay-card-title">' + escapeHtml(essay.title || '') + '</h3>' +
+              (essay.date ? '<span class="essay-card-date">' + escapeHtml(essay.date) + '</span>' : '') +
             '</a>' +
-          '</article>';
-        }).join('');
+          '</article>'
+        ).join('');
       }
 
       function renderCv(entries, emptyText) {
@@ -2078,10 +2017,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               '<input type="text" class="essay-date-input" placeholder="날짜 (예: 2026-12-02)" value="' + escapeHtml(essay.date) + '" />' +
               '<input type="text" class="essay-title-input" placeholder="에세이 제목" value="' + escapeHtml(essay.title) + '" />' +
             '</div>' +
-            '<div class="admin-card-row">' +
-              '<input type="text" class="essay-image-input" placeholder="대표 이미지 경로 (예: assets/essay-….webp)" value="' + escapeHtml(essay.image || '') + '" />' +
-              '<input type="text" class="essay-imagealt-input" placeholder="이미지 대체 텍스트 (alt)" value="' + escapeHtml(essay.imageAlt || '') + '" />' +
-            '</div>' +
             '<textarea class="essay-body-input" placeholder="에세이 본문을 자유롭게 작성하세요">' + escapeHtml(essay.body) + '</textarea>' +
           '</div>'
         ).join('');
@@ -2192,14 +2127,10 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         const essayCards = document.querySelectorAll('#admEssaysContainer .admin-card');
         cur.essays = Array.from(essayCards).map((card) => {
           const prev = cur.essays[Number(card.getAttribute('data-essay-idx'))] || {};
-          const imageInput = card.querySelector('.essay-image-input');
-          const altInput = card.querySelector('.essay-imagealt-input');
           return Object.assign({}, prev, {
             date: card.querySelector('.essay-date-input').value,
             title: card.querySelector('.essay-title-input').value,
-            body: card.querySelector('.essay-body-input').value,
-            image: imageInput ? imageInput.value.trim() : (prev.image || ''),
-            imageAlt: altInput ? altInput.value : (prev.imageAlt || '')
+            body: card.querySelector('.essay-body-input').value
           });
         });
       }
@@ -2236,7 +2167,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       document.getElementById('admAddEssayBtn').addEventListener('click', function () {
         saveFromAdminInputs();
         const today = new Date().toISOString().slice(0, 10);
-        config.contentByLang[currentLang].essays.unshift({ date: today, title: '', body: '', image: '', imageAlt: '' });
+        config.contentByLang[currentLang].essays.unshift({ date: today, title: '', body: '' });
         renderAdminEssays(config.contentByLang[currentLang].essays);
       });
 
@@ -2378,8 +2309,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         const reader = document.getElementById('essayReader');
         const grid = document.getElementById('essayList');
         if (!reader || !grid) return;
-        const img = document.getElementById('essayReaderImg');
-        const figure = document.getElementById('essayReaderFigure');
         const dateEl = document.getElementById('essayReaderDate');
         const titleEl = document.getElementById('essayReaderTitle');
         const bodyEl = document.getElementById('essayReaderBody');
@@ -2401,16 +2330,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           const essay = list[idx];
           if (!essay) return false;
           const ui = getEssayUi(currentLang);
-          const image = String(essay.image || '').trim();
-          if (image) {
-            img.src = image;
-            img.alt = essay.imageAlt || essay.title || '';
-            figure.hidden = false;
-          } else {
-            img.removeAttribute('src');
-            img.alt = '';
-            figure.hidden = true;
-          }
           dateEl.textContent = essay.date || '';
           titleEl.textContent = essay.title || '';
           bodyEl.textContent = essay.body || '';
