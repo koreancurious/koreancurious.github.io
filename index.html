@@ -285,24 +285,20 @@
       white-space: pre-line;
     }
 
-    /* --- Essays: archive / folder cards --- */
+    /* --- Essays: compact archive / folder cards --- */
     .essay-grid {
       --essay-paper: #FEE3CF;
       --essay-paper-deep: #F8CFB1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 292px), 1fr));
-      gap: 36px 26px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 250px));
+      gap: 32px 22px;
       align-items: stretch;
-    }
-
-    .essay-grid--single {
-      grid-template-columns: minmax(0, 880px);
     }
 
     .essay-card {
       position: relative;
       display: flex;
-      padding-top: 26px;
+      padding-top: 24px;
     }
 
     .essay-card-link {
@@ -331,13 +327,13 @@
       display: inline-flex;
       align-items: center;
       margin-bottom: -1px;
-      padding: 4px 14px 3px;
+      padding: 3px 10px 2px;
       border: 1px solid var(--ink-black);
       border-bottom: none;
       background: var(--essay-paper);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       line-height: 1.5;
       white-space: nowrap;
     }
@@ -364,16 +360,16 @@
       align-items: flex-end;
       width: 100%;
       height: 100%;
-      padding: 14px 20px;
+      padding: 8px 12px;
       overflow: hidden;
-      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 25px, var(--rule-color) 25px, var(--rule-color) 26px);
-      background-position: 0 18px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17px, var(--rule-color) 17px, var(--rule-color) 18px);
+      background-position: 0 12px;
     }
 
     .essay-card-glyph {
       font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 112px;
+      font-size: 64px;
       line-height: 0.72;
       color: var(--ink-muted);
       opacity: 0.5;
@@ -384,38 +380,27 @@
       display: flex;
       flex: 1;
       flex-direction: column;
-      gap: 10px;
-      padding: 20px 22px 20px;
+      gap: 6px;
+      padding: 12px 14px 11px;
     }
 
     .essay-card-title {
       margin: 0;
       font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
-      font-size: 22px;
-      line-height: 1.32;
+      font-size: 15.5px;
+      line-height: 1.38;
       font-weight: 700;
       letter-spacing: -0.01em;
-    }
-
-    .essay-card-excerpt {
-      display: -webkit-box;
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--ink-muted);
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .essay-card-cta {
       display: block;
       margin-top: auto;
-      padding-top: 13px;
+      padding-top: 9px;
       border-top: 1px solid var(--rule-color);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     @media (hover: hover) {
@@ -431,37 +416,6 @@
       .essay-card-link:hover .essay-card-cta {
         text-decoration: underline;
         text-underline-offset: 4px;
-      }
-    }
-
-    @media (min-width: 861px) {
-      .essay-grid--single .essay-card-link {
-        flex-direction: row;
-      }
-
-      .essay-grid--single .essay-card-cover {
-        flex: 0 0 56%;
-        aspect-ratio: auto;
-        min-height: 348px;
-        border-bottom: none;
-        border-right: 1px solid var(--ink-black);
-      }
-
-      .essay-grid--single .essay-card-info {
-        flex: 1 1 44%;
-        gap: 14px;
-        padding: 34px 34px 28px;
-      }
-
-      .essay-grid--single .essay-card-title {
-        font-size: clamp(26px, 2.7vw, 34px);
-        line-height: 1.25;
-      }
-
-      .essay-grid--single .essay-card-excerpt {
-        font-size: 15px;
-        line-height: 1.8;
-        -webkit-line-clamp: 4;
       }
     }
 
@@ -555,7 +509,8 @@
     }
 
     .essay-reader-figure {
-      margin: 0 0 36px;
+      max-width: 560px;
+      margin: 0 auto 34px;
       padding: 10px;
       border: 1px solid var(--ink-black);
       background: rgba(255, 246, 238, 0.5);
@@ -1041,13 +996,22 @@
         gap: 4px;
       }
       .essay-grid {
-        gap: 32px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 14px;
+        max-width: 420px;
+      }
+      .essay-card {
+        padding-top: 22px;
       }
       .essay-card-info {
-        padding: 16px;
+        padding: 10px 11px 9px;
       }
       .essay-card-title {
-        font-size: 20px;
+        font-size: 14px;
+      }
+      .essay-card-cta {
+        padding-top: 7px;
+        font-size: 11px;
       }
       .essay-reader-bar {
         padding: 10px 14px;
@@ -1959,27 +1923,14 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         };
       }
 
-      function essayExcerpt(body, limit) {
-        const text = String(body || '').replace(/\s+/g, ' ').trim();
-        if (!text) return '';
-        const max = limit || 240;
-        if (text.length <= max) return text;
-        const cut = text.slice(0, max);
-        const at = cut.lastIndexOf(' ');
-        const trimmed = (at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s.,;:]+$/, '');
-        return trimmed + '…';
-      }
-
       function renderEssays(essays) {
         const container = document.getElementById('essayList');
         if (!container) return;
         const list = Array.isArray(essays) ? essays : [];
         const ui = getEssayUi(currentLang);
-        container.className = 'essay-grid' + (list.length === 1 ? ' essay-grid--single' : '');
         container.innerHTML = list.map((essay, idx) => {
           const image = String(essay.image || '').trim();
           const alt = essay.imageAlt || essay.title || '';
-          const excerpt = essayExcerpt(essay.body, 260);
           const cover = image
             ? '<div class="essay-card-cover"><img src="' + escapeHtml(image) + '" alt="' + escapeHtml(alt) + '" loading="lazy" /></div>'
             : '<div class="essay-card-cover"><div class="essay-card-placeholder" aria-hidden="true"><span class="essay-card-glyph">“</span></div></div>';
@@ -1989,7 +1940,6 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               cover +
               '<div class="essay-card-info">' +
                 '<h3 class="essay-card-title">' + escapeHtml(essay.title || '') + '</h3>' +
-                (excerpt ? '<p class="essay-card-excerpt">' + escapeHtml(excerpt) + '</p>' : '') +
                 '<span class="essay-card-cta">' + escapeHtml(ui.cue) + '</span>' +
               '</div>' +
             '</a>' +
