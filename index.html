@@ -12,6 +12,7 @@
           t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.add('fx-ready');
       } catch (e) {}
     })();
   </script>
@@ -25,6 +26,7 @@
       --ink-black: #141210;
       --ink-muted: #4A423C;
       --rule-color: rgba(20, 18, 16, 0.16);
+      --progress-color: #141210;
     }
 
     * {
@@ -94,6 +96,7 @@
     }
 
     .nav-links {
+      position: relative;
       display: flex;
       gap: 12px;
       font-size: 13px;
@@ -743,6 +746,31 @@
       align-items: flex-end;
       justify-content: flex-start;
       height: 240px;
+      perspective: 700px;
+    }
+
+    .book-cover-btn {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(20, 18, 16, 0.25);
+      background: rgba(255, 246, 238, 0.45);
+      color: inherit;
+      font: inherit;
+      line-height: 0;
+      cursor: pointer;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      box-shadow: 0 6px 16px rgba(20, 18, 16, 0.16), 0 1px 2px rgba(20, 18, 16, 0.18);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.35s ease, border-color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .book-cover-btn:focus-visible {
+      outline: 2px solid var(--ink-black);
+      outline-offset: 4px;
     }
 
     .book-cover {
@@ -750,9 +778,32 @@
       width: auto;
       height: 240px;
       max-width: 100%;
-      border: 1px solid rgba(20, 18, 16, 0.25);
-      background: rgba(255, 246, 238, 0.45);
-      box-shadow: 0 6px 16px rgba(20, 18, 16, 0.16), 0 1px 2px rgba(20, 18, 16, 0.18);
+    }
+
+    .book-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0) 72%);
+      opacity: 0;
+      transform: translateX(-60%);
+      transition: opacity 0.28s ease, transform 0.55s ease;
+    }
+
+    @media (hover: hover) {
+      .book-cover-btn:hover {
+        box-shadow: 0 18px 34px rgba(20, 18, 16, 0.24);
+      }
+
+      .book-cover-btn:hover .book-sheen {
+        opacity: 1;
+        transform: translateX(65%);
+      }
+    }
+
+    .book-cover-btn:active .book-sheen {
+      opacity: 1;
+      transform: translateX(65%);
     }
 
     .book-title {
@@ -1075,6 +1126,7 @@
       --ink-black: #FFF9F3;
       --ink-muted: #E5CFC4;
       --rule-color: rgba(255, 249, 243, 0.2);
+      --progress-color: #FDD0B1;
     }
 
     html[data-theme="dark"] body {
@@ -1093,10 +1145,16 @@
       background: rgba(255, 249, 243, 0.03);
     }
 
-    html[data-theme="dark"] .book-cover {
+    html[data-theme="dark"] .book-cover-btn {
       border-color: rgba(255, 249, 243, 0.22);
       background: rgba(255, 249, 243, 0.06);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (hover: hover) {
+      html[data-theme="dark"] .book-cover-btn:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+      }
     }
 
     html[data-theme="dark"] #adminPanel,
@@ -1277,9 +1335,291 @@
         height: 24px;
       }
     }
+    /* ============================================================
+       Editorial micro-interactions (7 approved effects)
+       1. Scroll fade-in · 2. Book cover tilt + lightbox · 3. Thin reading
+       progress bar · 4. Paper grain · 5. Smooth theme/language transitions
+       6. Sliding active nav underline · 7. Back-to-top button
+       ============================================================ */
+
+    /* Effect 5: gentle color/background transition between day and night */
+    body,
+    .site-header,
+    .hero-section,
+    .content-section,
+    .mid-grid,
+    .section-heading,
+    .site-footer,
+    .book-lightbox-card,
+    .book-lightbox-close,
+    .top-btn,
+    .essay-reader,
+    .essay-reader-bar {
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Effect 5: short opacity fade while switching language */
+    main {
+      transition: opacity 0.18s ease;
+    }
+    body.is-switching-lang main {
+      opacity: 0.2;
+    }
+
+    /* Effect 4: very subtle paper grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    html[data-theme="dark"] .grain-overlay {
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
+    }
+
+    /* Effect 3: thin reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 120;
+      background: transparent;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-color);
+    }
+    html.essay-reader-open .progress-track {
+      z-index: 1150;
+    }
+
+    /* Effect 1: soft scroll fade-in for sections (hero stays visible) */
+    html.fx-ready .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.fx-ready .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Effect 6: sliding underline for the active menu item */
+    .nav-underline {
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: var(--ink-black);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .nav-underline.is-on {
+      opacity: 1;
+    }
+    .nav-links a.active {
+      color: var(--ink-black);
+    }
+
+    /* Effect 7: discreet back-to-top button above the WhatsApp / KakaoTalk buttons */
+    .top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 136px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-black);
+      background: var(--bg-salmon);
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 890;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+      box-shadow: 0 4px 12px rgba(20, 18, 16, 0.18);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .top-btn.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .top-btn:focus-visible {
+      outline: 2px solid var(--ink-black);
+      outline-offset: 2px;
+    }
+    html[data-theme="dark"] .top-btn {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Effect 2: editorial lightbox for a tapped book cover */
+    .book-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(12, 7, 3, 0.88);
+    }
+    .book-lightbox.open {
+      display: flex;
+    }
+    .book-lightbox-card {
+      max-width: 360px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--ink-black);
+      background-color: var(--bg-salmon);
+      color: var(--ink-black);
+      text-align: center;
+    }
+    .book-lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 55vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid rgba(20, 18, 16, 0.25);
+      box-shadow: 0 8px 20px rgba(20, 18, 16, 0.2);
+    }
+    .book-lightbox-meta {
+      margin-top: 14px;
+      font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+      line-height: 1.45;
+    }
+    .book-lightbox-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .book-lightbox-sub,
+    .book-lightbox-author,
+    .book-lightbox-translator {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+    }
+    .book-lightbox-translator {
+      color: var(--ink-muted);
+    }
+    .book-lightbox-close {
+      margin-top: 14px;
+      min-height: 40px;
+      padding: 0 20px;
+      border: 1px solid var(--ink-black);
+      background: transparent;
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .book-lightbox-close:hover {
+      background: var(--ink-black);
+      color: var(--bg-salmon);
+    }
+    .book-lightbox-x {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 249, 243, 0.6);
+      background: transparent;
+      color: #FFF9F3;
+      font-family: inherit;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    html[data-theme="dark"] .book-lightbox-card img {
+      border-color: rgba(255, 249, 243, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 600px) {
+      .top-btn {
+        right: 16px;
+        bottom: 120px;
+      }
+      .book-lightbox-x {
+        top: 12px;
+        right: 12px;
+      }
+    }
+
+    /* Sticky header on desktop so the menu stays in reach (active underline,
+       language and day/night controls) while scrolling. Mobile keeps its
+       original static header to leave the small screen free. */
+    @media (min-width: 1100px) {
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        background-color: var(--bg-salmon);
+      }
+      .content-section,
+      .mid-grid {
+        scroll-margin-top: 96px;
+      }
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      html.fx-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      main,
+      body.is-switching-lang main {
+        opacity: 1;
+        transition: none;
+      }
+      .book-cover-btn,
+      .book-sheen,
+      .nav-underline,
+      .top-btn {
+        transition: none;
+      }
+      .book-sheen {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Thin reading progress bar (Effect 3) -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <!-- Subtle paper grain overlay (Effect 4) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
   <div class="page-shell">
     <section id="adminPanel" aria-label="Admin Editor">
       <div class="admin-top-row">
@@ -1347,6 +1687,7 @@
           <a href="#booksSection" id="navBooks">도서</a>
           <a href="#photoSection" id="navPhoto">사진</a>
           <a href="#contactSection" id="navContact">문의</a>
+          <span class="nav-underline" id="navUnderline" aria-hidden="true"></span>
         </nav>
         <button type="button" class="secondary-btn" id="toggleAdminBtn">Admin</button>
         <a class="cta-btn" id="headerContactBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSe433JjqxLsH7xV-aWVX0wzbI-fZKngA6Lw9DokhvhPoJgTrg/viewform?usp=header" target="_blank" rel="noopener noreferrer">문의하기</a>
@@ -1377,7 +1718,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
-      <section class="content-section" id="cvSection">
+      <section class="content-section reveal" id="cvSection">
         <div class="cv-grid">
           <div>
             <p class="section-kicker">CV / PROFILE</p>
@@ -1392,7 +1733,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
-      <section class="mid-grid" id="tutoringSection">
+      <section class="mid-grid reveal" id="tutoringSection">
         <div>
           <p class="section-kicker">TUTORING PROGRAM</p>
           <h2 class="section-heading" id="tutoringHeading">1:1 맞춤형 과외 및 코칭 안내</h2>
@@ -1412,19 +1753,22 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         <div class="video-list" id="videoList"></div>
       </section>
 
-      <section class="content-section" id="essaySection">
+      <section class="content-section reveal" id="essaySection">
         <p class="section-kicker">ESSAYS &amp; NOTES</p>
         <h2 class="section-heading" id="essayHeading">에세이 및 기록</h2>
         <div class="essay-grid" id="essayList"></div>
       </section>
 
-      <section class="content-section" id="booksSection">
+      <section class="content-section reveal" id="booksSection">
         <p class="section-kicker">RECOMMENDED BOOKS</p>
         <h2 class="section-heading" id="booksHeading">추천 도서</h2>
         <div class="books-grid" id="booksList">
           <article class="book-card">
             <div class="book-cover-wrap">
-              <img class="book-cover" src="./books/juarez-maximiliano-t2.jpg" alt="La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II" loading="lazy" />
+              <button type="button" class="book-cover-btn" data-book-idx="0" aria-label="표지 크게 보기: La otra historia de México">
+                <img class="book-cover" src="./books/juarez-maximiliano-t2.jpg" alt="La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II" loading="lazy" />
+                <span class="book-sheen" aria-hidden="true"></span>
+              </button>
             </div>
             <h3 class="book-title">La otra historia de México</h3>
             <p class="book-subtitle">Juárez y Maximiliano · T. II</p>
@@ -1432,7 +1776,10 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           </article>
           <article class="book-card">
             <div class="book-cover-wrap">
-              <img class="book-cover" src="./books/yeohaeng-jegukjuui.jpg" alt="‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)" loading="lazy" />
+              <button type="button" class="book-cover-btn" data-book-idx="1" aria-label="표지 크게 보기: ‘여행’ 제국주의">
+                <img class="book-cover" src="./books/yeohaeng-jegukjuui.jpg" alt="‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)" loading="lazy" />
+                <span class="book-sheen" aria-hidden="true"></span>
+              </button>
             </div>
             <h3 class="book-title">‘여행’ 제국주의</h3>
             <p class="book-author">Maruyama Kanji · Nakano Seigo</p>
@@ -1441,14 +1788,14 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         </div>
       </section>
 
-      <section class="content-section" id="photoSection">
+      <section class="content-section reveal" id="photoSection">
         <p class="section-kicker">PHOTOS</p>
         <h2 class="section-heading" id="photoHeading">사진 기록</h2>
         <div class="photo-grid" id="photoGrid"></div>
         <p class="photo-empty-caption" id="photoEmptyCaption"></p>
       </section>
 
-      <section class="content-section" id="contactSection">
+      <section class="content-section reveal" id="contactSection">
         <p class="section-kicker">INQUIRY FORM</p>
         <h2 class="section-heading" id="contactHeading">문의 양식</h2>
         <img class="form-banner form-banner-light" src="./inquiry-header-light.jpg" alt="HoonQ 문의 양식" />
@@ -1477,11 +1824,28 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
     </a>
   </div>
 
+  <button type="button" class="top-btn" id="topBtn" aria-label="맨 위로" title="맨 위로">↑</button>
+
   <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
     <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close">×</button>
     <div class="photo-lightbox-inner">
       <img id="photoLightboxImg" alt="" />
       <p class="photo-lightbox-caption" id="photoLightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Book cover lightbox (Effect 2) -->
+  <div class="book-lightbox" id="bookLightbox" role="dialog" aria-modal="true" aria-labelledby="bookLightboxTitle" aria-hidden="true">
+    <button type="button" class="book-lightbox-x" id="bookLightboxX" aria-label="닫기" title="닫기">×</button>
+    <div class="book-lightbox-card">
+      <img id="bookLightboxImg" alt="" />
+      <div class="book-lightbox-meta">
+        <h3 class="book-lightbox-title" id="bookLightboxTitle"></h3>
+        <p class="book-lightbox-sub" id="bookLightboxSub"></p>
+        <p class="book-lightbox-author" id="bookLightboxAuthor"></p>
+        <p class="book-lightbox-translator" id="bookLightboxTranslator"></p>
+      </div>
+      <button type="button" class="book-lightbox-close" id="bookLightboxClose">닫기</button>
     </div>
   </div>
 
@@ -1915,6 +2279,8 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       let config = JSON.parse(JSON.stringify(defaultConfig));
       let currentLang = 'ko';
       let refreshEssayReader = null;
+      let refreshBookLightbox = null;
+      let langFadeTimer = null;
 
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -2040,6 +2406,17 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         };
       }
 
+      const BOOK_UI_FALLBACK = {
+        ko: { open: '표지 크게 보기', top: '맨 위로' },
+        en: { open: 'View larger cover', top: 'Back to top' },
+        es: { open: 'Ver portada ampliada', top: 'Volver arriba' },
+        pt: { open: 'Ver capa ampliada', top: 'Voltar ao topo' }
+      };
+
+      function getBookUi(lang) {
+        return BOOK_UI_FALLBACK[lang] || BOOK_UI_FALLBACK.ko;
+      }
+
       const ESSAY_FOLDER_ICON =
         '<svg class="essay-folder-icon" viewBox="0 0 84 68" aria-hidden="true" focusable="false">' +
           '<path class="folder-back" d="M5 16 Q5 11 10 11 H27 Q29.5 11 31 13 L35 17.5 H74 Q79 17.5 79 22.5 V56 Q79 61 74 61 H10 Q5 61 5 56 Z"/>' +
@@ -2069,10 +2446,14 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         const container = document.getElementById('booksList');
         if (!container) return;
         const list = Array.isArray(books) ? books : [];
-        container.innerHTML = list.map((book) =>
+        const ui = getBookUi(currentLang);
+        container.innerHTML = list.map((book, idx) =>
           '<article class="book-card">' +
             '<div class="book-cover-wrap">' +
-              '<img class="book-cover" src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.alt || book.title || '') + '" loading="lazy" />' +
+              '<button type="button" class="book-cover-btn" data-book-idx="' + idx + '" aria-label="' + escapeHtml(ui.open + ': ' + (book.title || '')) + '">' +
+                '<img class="book-cover" src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.alt || book.title || '') + '" loading="lazy" />' +
+                '<span class="book-sheen" aria-hidden="true"></span>' +
+              '</button>' +
             '</div>' +
             '<h3 class="book-title">' + escapeHtml(book.title || '') + '</h3>' +
             (book.subtitle ? '<p class="book-subtitle">' + escapeHtml(book.subtitle) + '</p>' : '') +
@@ -2244,6 +2625,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
       }
 
       function switchLanguage(lang) {
+        const keepY = window.scrollY;
         const target = config.contentByLang[lang] ? lang : 'ko';
         currentLang = target;
         const cur = config.contentByLang[currentLang];
@@ -2307,6 +2689,22 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         updateContactFab();
         syncAdminInputs();
         fitHeadline();
+        if (refreshBookLightbox) refreshBookLightbox();
+
+        const topBtnEl = document.getElementById('topBtn');
+        if (topBtnEl) {
+          const topLabel = getBookUi(currentLang).top;
+          topBtnEl.setAttribute('aria-label', topLabel);
+          topBtnEl.setAttribute('title', topLabel);
+        }
+
+        // Effect 5: never lose the visitor's place when the language changes.
+        restoreScrollY(keepY);
+        requestAnimationFrame(function () {
+          updateProgressBar();
+          updateActiveSection();
+          updateNavUnderline();
+        });
       }
 
       function saveFromAdminInputs() {
@@ -2336,7 +2734,19 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
 
       document.querySelectorAll('.lang-switch button[data-lang]').forEach((btn) => {
         btn.addEventListener('click', function () {
-          switchLanguage(this.getAttribute('data-lang'));
+          const next = this.getAttribute('data-lang');
+          if (next === currentLang) return;
+          if (prefersReducedMotion()) {
+            switchLanguage(next);
+            return;
+          }
+          if (langFadeTimer) clearTimeout(langFadeTimer);
+          document.body.classList.add('is-switching-lang');
+          langFadeTimer = setTimeout(function () {
+            langFadeTimer = null;
+            switchLanguage(next);
+            document.body.classList.remove('is-switching-lang');
+          }, 130);
         });
       });
 
@@ -2458,10 +2868,12 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         }
         paint(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
         btn.addEventListener('click', function () {
+          var keepY = window.scrollY;
           var current = document.documentElement.getAttribute('data-theme');
           var next = current === 'dark' ? 'light' : 'dark';
           paint(next);
           try { localStorage.setItem('theme', next); } catch (e) {}
+          restoreScrollY(keepY);
         });
       })();
 
@@ -2542,6 +2954,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           reader.setAttribute('aria-hidden', 'false');
           document.documentElement.classList.add('essay-reader-open');
           reader.scrollTop = 0;
+          fxOnReaderOpen();
           return true;
         }
 
@@ -2550,6 +2963,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           reader.setAttribute('aria-hidden', 'true');
           document.documentElement.classList.remove('essay-reader-open');
           readerIdx = -1;
+          fxOnReaderClose();
           if (lastFocus && document.body.contains(lastFocus)) {
             try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
           }
@@ -2634,7 +3048,268 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         };
       })();
 
+      /* ============================================================
+         Editorial micro-interactions (7 approved effects)
+         1. Scroll fade-in · 2. Book cover tilt + lightbox · 3. Thin reading
+         progress bar · 4. Paper grain (CSS) · 5. Smooth theme/language
+         transitions · 6. Sliding active nav underline · 7. Back-to-top
+         ============================================================ */
+      const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      function prefersReducedMotion() {
+        return !!(reduceMotionQuery && reduceMotionQuery.matches);
+      }
+
+      function restoreScrollY(y) {
+        if (typeof y !== 'number' || !isFinite(y)) return;
+        if (Math.abs(window.scrollY - y) < 0.5) return;
+        const root = document.documentElement;
+        const previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        root.style.scrollBehavior = previous;
+      }
+
+      // Effect 1: soft fade-in as sections enter the viewport (hero stays visible)
+      (function initScrollReveal() {
+        const sections = document.querySelectorAll('.reveal');
+        if (!sections.length) return;
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+          sections.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function (el) { observer.observe(el); });
+      })();
+
+      // Effect 3 + 6 + 7: progress bar, active nav underline, back-to-top
+      const progressFill = document.getElementById('progressFill');
+      const topBtn = document.getElementById('topBtn');
+      const navLinksEl = document.querySelector('.nav-links');
+      const navUnderline = document.getElementById('navUnderline');
+      const NAV_SECTION_IDS = ['cvSection', 'tutoringSection', 'essaySection', 'booksSection', 'photoSection', 'contactSection'];
+      const NAV_LINK_IDS = ['navCv', 'navTutoring', 'navEssay', 'navBooks', 'navPhoto', 'navContact'];
+      let navActiveIdx = -1;
+
+      function updateProgressBar() {
+        if (!progressFill) return;
+        let pct = 0;
+        if (document.documentElement.classList.contains('essay-reader-open')) {
+          const reader = document.getElementById('essayReader');
+          if (reader) {
+            const max = reader.scrollHeight - reader.clientHeight;
+            pct = max > 0 ? (reader.scrollTop / max) * 100 : 100;
+          }
+        } else {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        }
+        pct = Math.min(100, Math.max(0, pct));
+        progressFill.style.width = pct.toFixed(1) + '%';
+      }
+
+      function updateTopBtn() {
+        if (!topBtn) return;
+        const readerOpen = document.documentElement.classList.contains('essay-reader-open');
+        topBtn.classList.toggle('is-shown', !readerOpen && window.scrollY > 320);
+      }
+
+      function updateNavUnderline() {
+        if (!navUnderline || !navLinksEl) return;
+        const activeLink = navLinksEl.querySelector('a.active');
+        const firstVisible = navLinksEl.querySelector('a:not([hidden])');
+        if (!activeLink || activeLink.hidden || activeLink.offsetParent === null || !firstVisible) {
+          navUnderline.classList.remove('is-on');
+          return;
+        }
+        // If the tabs ever wrap onto more than one row, hide the underline cleanly.
+        if (Math.abs(firstVisible.offsetTop - activeLink.offsetTop) > 2) {
+          navUnderline.classList.remove('is-on');
+          return;
+        }
+        navUnderline.style.width = activeLink.offsetWidth + 'px';
+        navUnderline.style.transform = 'translateX(' + activeLink.offsetLeft + 'px)';
+        navUnderline.classList.add('is-on');
+      }
+
+      function updateActiveSection() {
+        const doc = document.documentElement;
+        const mid = window.scrollY + 180;
+        let idx = 0;
+        NAV_SECTION_IDS.forEach(function (id, i) {
+          const el = document.getElementById(id);
+          if (!el || el.hidden) return;
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= mid) idx = i;
+        });
+        if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+          for (let i = NAV_SECTION_IDS.length - 1; i >= 0; i--) {
+            const el = document.getElementById(NAV_SECTION_IDS[i]);
+            if (el && !el.hidden) { idx = i; break; }
+          }
+        }
+        if (idx !== navActiveIdx) {
+          navActiveIdx = idx;
+          NAV_LINK_IDS.forEach(function (id, i) {
+            const link = document.getElementById(id);
+            if (link) link.classList.toggle('active', i === idx);
+          });
+        }
+        updateNavUnderline();
+      }
+
+      function onPageScroll() {
+        updateProgressBar();
+        updateTopBtn();
+        updateActiveSection();
+      }
+
+      function fxOnReaderOpen() {
+        requestAnimationFrame(function () {
+          updateProgressBar();
+          updateTopBtn();
+        });
+      }
+
+      function fxOnReaderClose() {
+        requestAnimationFrame(function () {
+          updateProgressBar();
+          updateTopBtn();
+          updateActiveSection();
+        });
+      }
+
+      // Capture-phase listener catches both window scroll and #essayReader scroll.
+      document.addEventListener('scroll', onPageScroll, { capture: true, passive: true });
+      window.addEventListener('resize', function () {
+        updateProgressBar();
+        updateActiveSection();
+      });
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function () {
+          try {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          } catch (e) {
+            window.scrollTo(0, 0);
+          }
+        });
+      }
+
+      // Effect 2: book covers — subtle 3D tilt + sheen on hover, lightbox on click/tap
+      (function initBookCovers() {
+        const container = document.getElementById('booksList');
+        const lightbox = document.getElementById('bookLightbox');
+        if (!container || !lightbox) return;
+        const lbImg = document.getElementById('bookLightboxImg');
+        const lbTitle = document.getElementById('bookLightboxTitle');
+        const lbSub = document.getElementById('bookLightboxSub');
+        const lbAuthor = document.getElementById('bookLightboxAuthor');
+        const lbTranslator = document.getElementById('bookLightboxTranslator');
+        const lbClose = document.getElementById('bookLightboxClose');
+        const lbX = document.getElementById('bookLightboxX');
+        let bookIdx = -1;
+        let lastTrigger = null;
+
+        function paintBook(idx) {
+          const cur = config.contentByLang[currentLang] || config.contentByLang.ko;
+          const list = Array.isArray(cur.books) ? cur.books : [];
+          const book = list[idx];
+          if (!book) return false;
+          const closeLabel = getEssayUi(currentLang).close;
+          if (lbImg) {
+            lbImg.src = book.cover || '';
+            lbImg.alt = book.alt || book.title || '';
+          }
+          if (lbTitle) lbTitle.textContent = book.title || '';
+          if (lbSub) { lbSub.textContent = book.subtitle || ''; lbSub.hidden = !book.subtitle; }
+          if (lbAuthor) { lbAuthor.textContent = book.author || ''; lbAuthor.hidden = !book.author; }
+          if (lbTranslator) { lbTranslator.textContent = book.translator || ''; lbTranslator.hidden = !book.translator; }
+          if (lbClose) lbClose.textContent = closeLabel;
+          if (lbX) {
+            lbX.setAttribute('aria-label', closeLabel);
+            lbX.setAttribute('title', closeLabel);
+          }
+          return true;
+        }
+
+        function openBook(idx, trigger) {
+          if (!paintBook(idx)) return;
+          bookIdx = idx;
+          lastTrigger = trigger || null;
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          if (lbClose) {
+            try { lbClose.focus({ preventScroll: true }); } catch (e) { lbClose.focus(); }
+          }
+        }
+
+        function closeBook() {
+          if (!lightbox.classList.contains('open')) return;
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          bookIdx = -1;
+          if (lastTrigger && document.body.contains(lastTrigger)) {
+            try { lastTrigger.focus({ preventScroll: true }); } catch (e) { lastTrigger.focus(); }
+          }
+          lastTrigger = null;
+        }
+
+        refreshBookLightbox = function () {
+          if (bookIdx >= 0) paintBook(bookIdx);
+        };
+
+        container.addEventListener('click', function (e) {
+          const btn = e.target.closest('.book-cover-btn');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-book-idx'));
+          if (!isFinite(idx)) return;
+          btn.style.transform = '';
+          openBook(idx, btn);
+        });
+
+        function canTilt() {
+          return !prefersReducedMotion() && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        }
+        container.addEventListener('mousemove', function (e) {
+          if (!canTilt()) return;
+          const btn = e.target.closest('.book-cover-btn');
+          if (!btn || lightbox.classList.contains('open')) return;
+          const rect = btn.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          btn.style.transform = 'translateY(-5px) rotateY(' + (px * 12).toFixed(2) + 'deg) rotateX(' + (-py * 10).toFixed(2) + 'deg)';
+        });
+        container.addEventListener('mouseout', function (e) {
+          const btn = e.target.closest('.book-cover-btn');
+          if (!btn) return;
+          if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+          btn.style.transform = '';
+        });
+
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox || e.target.closest('#bookLightboxClose') || e.target.closest('#bookLightboxX')) {
+            closeBook();
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox.classList.contains('open')) closeBook();
+        });
+      })();
+
       switchLanguage('ko');
+      requestAnimationFrame(function () {
+        onPageScroll();
+      });
     })();
   </script>
 </body>
