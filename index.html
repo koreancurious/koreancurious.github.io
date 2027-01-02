@@ -725,6 +725,65 @@
       color: var(--ink-muted);
     }
 
+    /* --- Recommended books: covers + discreet captions --- */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 166px);
+      gap: 28px 30px;
+      align-items: start;
+      justify-content: start;
+    }
+
+    .book-card {
+      min-width: 0;
+    }
+
+    .book-cover-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      height: 240px;
+    }
+
+    .book-cover {
+      display: block;
+      width: auto;
+      height: 240px;
+      max-width: 100%;
+      border: 1px solid rgba(20, 18, 16, 0.25);
+      background: rgba(255, 246, 238, 0.45);
+      box-shadow: 0 6px 16px rgba(20, 18, 16, 0.16), 0 1px 2px rgba(20, 18, 16, 0.18);
+    }
+
+    .book-title {
+      margin: 13px 0 0;
+      font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+    }
+
+    .book-subtitle,
+    .book-author,
+    .book-translator {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .book-subtitle,
+    .book-author {
+      color: var(--ink-black);
+    }
+
+    .book-card p.book-author:last-child,
+    .book-translator {
+      color: var(--ink-muted);
+    }
+
     /* --- Photos --- */
     .photo-grid {
       display: grid;
@@ -974,6 +1033,23 @@
       .essay-card-date {
         font-size: 10.5px;
       }
+      .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+        max-width: 360px;
+      }
+      .book-cover-wrap,
+      .book-cover {
+        height: clamp(150px, 54vw, 210px);
+      }
+      .book-title {
+        font-size: 13.5px;
+      }
+      .book-subtitle,
+      .book-author,
+      .book-translator {
+        font-size: 12px;
+      }
       .essay-reader-bar {
         padding: 10px 14px;
       }
@@ -1014,6 +1090,12 @@
 
     html[data-theme="dark"] .photo-placeholder {
       background: rgba(255, 249, 243, 0.03);
+    }
+
+    html[data-theme="dark"] .book-cover {
+      border-color: rgba(255, 249, 243, 0.22);
+      background: rgba(255, 249, 243, 0.06);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
     html[data-theme="dark"] #adminPanel,
@@ -1261,6 +1343,7 @@
           <!-- 시강 동영상: 일단 내림 — 다시 올릴 때는 이 링크와 #videoSection의 hidden 속성만 지우면 됨 -->
           <a href="#videoSection" id="navVideo" hidden>시강</a>
           <a href="#essaySection" id="navEssay">에세이</a>
+          <a href="#booksSection" id="navBooks">도서</a>
           <a href="#photoSection" id="navPhoto">사진</a>
           <a href="#contactSection" id="navContact">문의</a>
         </nav>
@@ -1332,6 +1415,29 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         <p class="section-kicker">ESSAYS &amp; NOTES</p>
         <h2 class="section-heading" id="essayHeading">에세이 및 기록</h2>
         <div class="essay-grid" id="essayList"></div>
+      </section>
+
+      <section class="content-section" id="booksSection">
+        <p class="section-kicker">RECOMMENDED BOOKS</p>
+        <h2 class="section-heading" id="booksHeading">추천 도서</h2>
+        <div class="books-grid" id="booksList">
+          <article class="book-card">
+            <div class="book-cover-wrap">
+              <img class="book-cover" src="./books/juarez-maximiliano-t2.jpg" alt="La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II" loading="lazy" />
+            </div>
+            <h3 class="book-title">La otra historia de México</h3>
+            <p class="book-subtitle">Juárez y Maximiliano · T. II</p>
+            <p class="book-author">Armando Fuentes Aguirre</p>
+          </article>
+          <article class="book-card">
+            <div class="book-cover-wrap">
+              <img class="book-cover" src="./books/yeohaeng-jegukjuui.jpg" alt="‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)" loading="lazy" />
+            </div>
+            <h3 class="book-title">‘여행’ 제국주의</h3>
+            <p class="book-author">Maruyama Kanji · Nakano Seigo</p>
+            <p class="book-translator">한상일 해설·옮김 (2026)</p>
+          </article>
+        </div>
       </section>
 
       <section class="content-section" id="photoSection">
@@ -1410,6 +1516,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "navTutoring": "과외",
           "navVideo": "시강",
           "navEssay": "에세이",
+          "navBooks": "도서",
           "navPhoto": "사진",
           "navContact": "문의",
           "headerContact": "문의하기",
@@ -1425,6 +1532,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essayBack": "← 목록으로",
           "essayClose": "닫기",
           "essayReaderLabel": "에세이 읽기",
+          "booksHeading": "추천 도서",
+          "books": [
+            {
+              "cover": "./books/juarez-maximiliano-t2.jpg",
+              "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
+              "title": "La otra historia de México",
+              "subtitle": "Juárez y Maximiliano · T. II",
+              "author": "Armando Fuentes Aguirre"
+            },
+            {
+              "cover": "./books/yeohaeng-jegukjuui.jpg",
+              "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
+              "title": "‘여행’ 제국주의",
+              "author": "Maruyama Kanji · Nakano Seigo",
+              "translator": "한상일 해설·옮김 (2026)"
+            }
+          ],
           "photoHeading": "사진 기록",
           "contactHeading": "문의 양식",
           "cvEmpty": "준비 중 — 학력·경력·출판·강연 기록이 이곳에 정리됩니다.",
@@ -1490,6 +1614,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "navTutoring": "Tutoring",
           "navVideo": "Demo",
           "navEssay": "Essays",
+          "navBooks": "Books",
           "navPhoto": "Photos",
           "navContact": "Contact",
           "headerContact": "Inquire",
@@ -1505,6 +1630,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essayBack": "← Back",
           "essayClose": "Close",
           "essayReaderLabel": "Essay reader",
+          "booksHeading": "Recommended Books",
+          "books": [
+            {
+              "cover": "./books/juarez-maximiliano-t2.jpg",
+              "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
+              "title": "La otra historia de México",
+              "subtitle": "Juárez y Maximiliano · T. II",
+              "author": "Armando Fuentes Aguirre"
+            },
+            {
+              "cover": "./books/yeohaeng-jegukjuui.jpg",
+              "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
+              "title": "‘여행’ 제국주의",
+              "author": "Maruyama Kanji · Nakano Seigo",
+              "translator": "Trans. Han Sang-il (2026)"
+            }
+          ],
           "photoHeading": "Photos",
           "contactHeading": "Inquiry Form",
           "cvEmpty": "Coming soon — education, career, publications, and lectures will be organized here.",
@@ -1570,6 +1712,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "navTutoring": "Tutorías",
           "navVideo": "Clase",
           "navEssay": "Ensayos",
+          "navBooks": "Libros",
           "navPhoto": "Fotos",
           "navContact": "Contacto",
           "headerContact": "Contacto",
@@ -1585,6 +1728,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essayBack": "← Volver",
           "essayClose": "Cerrar",
           "essayReaderLabel": "Lector de ensayos",
+          "booksHeading": "Libros recomendados",
+          "books": [
+            {
+              "cover": "./books/juarez-maximiliano-t2.jpg",
+              "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
+              "title": "La otra historia de México",
+              "subtitle": "Juárez y Maximiliano · T. II",
+              "author": "Armando Fuentes Aguirre"
+            },
+            {
+              "cover": "./books/yeohaeng-jegukjuui.jpg",
+              "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
+              "title": "‘여행’ 제국주의",
+              "author": "Maruyama Kanji · Nakano Seigo",
+              "translator": "Trad. Han Sang-il (2026)"
+            }
+          ],
           "photoHeading": "Fotos",
           "contactHeading": "Formulario de Contacto",
           "cvEmpty": "Próximamente — aquí se organizarán formación, trayectoria, publicaciones y conferencias.",
@@ -1650,6 +1810,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "navTutoring": "Aulas",
           "navVideo": "Aula",
           "navEssay": "Ensaios",
+          "navBooks": "Livros",
           "navPhoto": "Fotos",
           "navContact": "Contato",
           "headerContact": "Contato",
@@ -1665,6 +1826,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           "essayBack": "← Voltar",
           "essayClose": "Fechar",
           "essayReaderLabel": "Leitor de ensaios",
+          "booksHeading": "Livros recomendados",
+          "books": [
+            {
+              "cover": "./books/juarez-maximiliano-t2.jpg",
+              "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
+              "title": "La otra historia de México",
+              "subtitle": "Juárez y Maximiliano · T. II",
+              "author": "Armando Fuentes Aguirre"
+            },
+            {
+              "cover": "./books/yeohaeng-jegukjuui.jpg",
+              "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
+              "title": "‘여행’ 제국주의",
+              "author": "Maruyama Kanji · Nakano Seigo",
+              "translator": "Trad. Han Sang-il (2026)"
+            }
+          ],
           "photoHeading": "Fotos",
           "contactHeading": "Formulário de Contato",
           "cvEmpty": "Em breve — formação, trajetória, publicações e palestras serão organizadas aqui.",
@@ -1731,7 +1909,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
 
   <script>
     (function () {
-      const STORAGE_KEY = 'hoonq_site_config_v7';
+      const STORAGE_KEY = 'hoonq_site_config_v8';
       const defaultConfig = JSON.parse(document.getElementById('siteConfigData').textContent);
       let config = JSON.parse(JSON.stringify(defaultConfig));
       let currentLang = 'ko';
@@ -1882,6 +2060,23 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               '<h3 class="essay-card-title">' + escapeHtml(essay.title || '') + '</h3>' +
               (essay.date ? '<span class="essay-card-date">' + escapeHtml(essay.date) + '</span>' : '') +
             '</a>' +
+          '</article>'
+        ).join('');
+      }
+
+      function renderBooks(books) {
+        const container = document.getElementById('booksList');
+        if (!container) return;
+        const list = Array.isArray(books) ? books : [];
+        container.innerHTML = list.map((book) =>
+          '<article class="book-card">' +
+            '<div class="book-cover-wrap">' +
+              '<img class="book-cover" src="' + escapeHtml(book.cover) + '" alt="' + escapeHtml(book.alt || book.title || '') + '" loading="lazy" />' +
+            '</div>' +
+            '<h3 class="book-title">' + escapeHtml(book.title || '') + '</h3>' +
+            (book.subtitle ? '<p class="book-subtitle">' + escapeHtml(book.subtitle) + '</p>' : '') +
+            (book.author ? '<p class="book-author">' + escapeHtml(book.author) + '</p>' : '') +
+            (book.translator ? '<p class="book-translator">' + escapeHtml(book.translator) + '</p>' : '') +
           '</article>'
         ).join('');
       }
@@ -2057,6 +2252,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         setText('navTutoring', cur.navTutoring);
         setText('navVideo', cur.navVideo);
         setText('navEssay', cur.navEssay);
+        setText('navBooks', cur.navBooks);
         setText('navPhoto', cur.navPhoto);
         setText('navContact', cur.navContact);
         setText('headerContactBtn', cur.headerContact);
@@ -2068,6 +2264,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         setText('tutoringHeading', cur.tutoringHeading);
         setText('videoHeading', cur.videoHeading);
         setText('essayHeading', cur.essayHeading);
+        setText('booksHeading', cur.booksHeading);
         setText('photoHeading', cur.photoHeading);
         setText('contactHeading', cur.contactHeading);
         setText('heroHeadline', cur.headline);
@@ -2079,6 +2276,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         renderPrograms(cur.programs);
         renderVideos(cur.videos, cur.videoEmpty);
         renderEssays(cur.essays);
+        renderBooks(cur.books);
         if (refreshEssayReader) refreshEssayReader();
         renderPhotos(cur.photos, cur.photoEmpty);
 
