@@ -1487,7 +1487,7 @@
     .book-lightbox-card {
       max-width: 360px;
       width: 100%;
-      max-height: 92vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 18px 18px 16px;
       border: 1px solid var(--ink-black);
@@ -1523,6 +1523,19 @@
     }
     .book-lightbox-translator {
       color: var(--ink-muted);
+    }
+    .book-lightbox-desc {
+      max-width: 340px;
+      margin: 12px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(20, 18, 16, 0.18);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+    html[data-theme="dark"] .book-lightbox-desc {
+      border-top-color: rgba(255, 249, 243, 0.2);
     }
     .book-lightbox-close {
       margin-top: 14px;
@@ -1845,6 +1858,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         <p class="book-lightbox-author" id="bookLightboxAuthor"></p>
         <p class="book-lightbox-translator" id="bookLightboxTranslator"></p>
       </div>
+      <p class="book-lightbox-desc" id="bookLightboxDesc"></p>
       <button type="button" class="book-lightbox-close" id="bookLightboxClose">닫기</button>
     </div>
   </div>
@@ -1904,14 +1918,16 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
               "title": "La otra historia de México",
               "subtitle": "Juárez y Maximiliano · T. II",
-              "author": "Armando Fuentes Aguirre"
+              "author": "Armando Fuentes Aguirre",
+              "description": "공식 역사가 세운 동상 너머의 멕시코사를 그린 책. 카톤은 베니토 후아레스의 공과와 막시밀리아노의 비극적 생애를 영웅·악당의 이분법 대신 인간적인 시선으로 다시 살펴본다."
             },
             {
               "cover": "./books/yeohaeng-jegukjuui.jpg",
               "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
               "title": "‘여행’ 제국주의",
               "author": "Maruyama Kanji · Nakano Seigo",
-              "translator": "한상일 해설·옮김 (2026)"
+              "translator": "한상일 해설·옮김 (2026)",
+              "description": "1913년 두 일본 언론인이 조선·만주·시베리아를 여행하며 연재한 기록을 옮긴 책. 국내에서는 민주주의·자유주의를 내세우면서도 대외적으로는 제국주의 노선과 식민지 차별 시선을 드러낸 모순을 비춘다."
             }
           ],
           "photoHeading": "사진 기록",
@@ -2002,14 +2018,16 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
               "title": "La otra historia de México",
               "subtitle": "Juárez y Maximiliano · T. II",
-              "author": "Armando Fuentes Aguirre"
+              "author": "Armando Fuentes Aguirre",
+              "description": "A portrait of Mexico’s past beyond official bronze-statue history. Catón revisits Juárez’s strengths, errors, and allies alongside the tragic arc of Maximilian’s life and death, framing both figures as complex human beings rather than simple heroes or villains."
             },
             {
               "cover": "./books/yeohaeng-jegukjuui.jpg",
               "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
               "title": "‘여행’ 제국주의",
               "author": "Maruyama Kanji · Nakano Seigo",
-              "translator": "Trans. Han Sang-il (2026)"
+              "translator": "Trans. Han Sang-il (2026)",
+              "description": "A Korean translation of the 1913 travel serials written by two Japanese journalists across Korea, Manchuria, and Siberia. It reveals how liberal, pro-democracy rhetoric at home coexisted with imperial expansionism and condescending views of Koreans and Chinese abroad."
             }
           ],
           "photoHeading": "Photos",
@@ -2100,14 +2118,16 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
               "title": "La otra historia de México",
               "subtitle": "Juárez y Maximiliano · T. II",
-              "author": "Armando Fuentes Aguirre"
+              "author": "Armando Fuentes Aguirre",
+              "description": "Una mirada a la historia de México distinta de la versión oficial de estatuas de bronce. Catón examina los aciertos, errores y aliados de Juárez junto a la dimensión trágica de la vida y muerte de Maximiliano, devolviéndoles su humanidad más allá de héroes y villanos."
             },
             {
               "cover": "./books/yeohaeng-jegukjuui.jpg",
               "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
               "title": "‘여행’ 제국주의",
               "author": "Maruyama Kanji · Nakano Seigo",
-              "translator": "Trad. Han Sang-il (2026)"
+              "translator": "Trad. Han Sang-il (2026)",
+              "description": "Traducción al coreano de las crónicas de viaje que dos periodistas japoneses publicaron en 1913 por Corea, Manchuria y Siberia. Muestra cómo su defensa liberal y democrática en casa convivía con el imperialismo en el exterior y una mirada condescendiente hacia coreanos y chinos."
             }
           ],
           "photoHeading": "Fotos",
@@ -2198,14 +2218,16 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
               "alt": "La otra historia de México: Juárez y Maximiliano. La roca y el ensueño, Tomo II",
               "title": "La otra historia de México",
               "subtitle": "Juárez y Maximiliano · T. II",
-              "author": "Armando Fuentes Aguirre"
+              "author": "Armando Fuentes Aguirre",
+              "description": "Um olhar sobre a história do México além das estátuas de bronze da versão oficial. Catón examina os acertos, erros e aliados de Juárez ao lado da dimensão trágica da vida e morte de Maximiliano, retratando ambos em sua complexidade humana."
             },
             {
               "cover": "./books/yeohaeng-jegukjuui.jpg",
               "alt": "‘여행’ 제국주의 — Maruyama Kanji, Nakano Seigo (trad. Han Sang-il)",
               "title": "‘여행’ 제국주의",
               "author": "Maruyama Kanji · Nakano Seigo",
-              "translator": "Trad. Han Sang-il (2026)"
+              "translator": "Trad. Han Sang-il (2026)",
+              "description": "Tradução para o coreano das crônicas de viagem publicadas em 1913 por dois jornalistas japoneses pela Coreia, Manchúria e Sibéria. Revela como a defesa liberal e democrática interna coexistia com o imperialismo externo e um olhar condescendente sobre coreanos e chineses."
             }
           ],
           "photoHeading": "Fotos",
@@ -2274,7 +2296,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
 
   <script>
     (function () {
-      const STORAGE_KEY = 'hoonq_site_config_v8';
+      const STORAGE_KEY = 'hoonq_site_config_v9';
       const defaultConfig = JSON.parse(document.getElementById('siteConfigData').textContent);
       let config = JSON.parse(JSON.stringify(defaultConfig));
       let currentLang = 'ko';
@@ -3214,6 +3236,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
         const lbSub = document.getElementById('bookLightboxSub');
         const lbAuthor = document.getElementById('bookLightboxAuthor');
         const lbTranslator = document.getElementById('bookLightboxTranslator');
+        const lbDesc = document.getElementById('bookLightboxDesc');
         const lbClose = document.getElementById('bookLightboxClose');
         const lbX = document.getElementById('bookLightboxX');
         let bookIdx = -1;
@@ -3233,6 +3256,7 @@ AI가 대체할 수 없는 교육이 무엇인가? 저의 생동감과 3개 문�
           if (lbSub) { lbSub.textContent = book.subtitle || ''; lbSub.hidden = !book.subtitle; }
           if (lbAuthor) { lbAuthor.textContent = book.author || ''; lbAuthor.hidden = !book.author; }
           if (lbTranslator) { lbTranslator.textContent = book.translator || ''; lbTranslator.hidden = !book.translator; }
+          if (lbDesc) { lbDesc.textContent = book.description || ''; lbDesc.hidden = !book.description; }
           if (lbClose) lbClose.textContent = closeLabel;
           if (lbX) {
             lbX.setAttribute('aria-label', closeLabel);
